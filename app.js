@@ -1,5 +1,5 @@
 // Mettez ici l'adresse de votre dépôt : tous les boutons GitHub l'utiliseront.
-const REPO = "https://github.com/TenoxleGOAT/Sisyphus";
+const REPO = "https://github.com/Sisyphus-System/Sisyphus";
 if (REPO) document.querySelectorAll(".gh").forEach((a) => (a.href = REPO));
 
 const $ = (id) => document.getElementById(id);
@@ -26,46 +26,139 @@ const kinds = {
     /\.(exe|msi|zip)$/i.test(f) &&
     !/linux|darwin|mac/i.test(f),
   appimage: (f) => /\.appimage$/i.test(f) && !/(arm64|aarch64)/i.test(f),
+  appimagearm: (f) =>
+    /\.appimage$/i.test(f) && /(arm64|aarch64)/i.test(f),
 };
-for (const id in kinds)
-  $(id).href = REPO
-    ? REPO.replace(/\/$/, "") + "/releases/latest"
-    : "#releases";
+// Canaux : nightly (tag contenant « nightly »), beta (beta/alpha/rc/preview ou
+// release marquée prerelease) et stable (le reste).
+const CHANNELS = { stable: "Stable", beta: "Beta", nightly: "Nightly" };
+const channelOf = (x) => {
+  const tag = (x.tag_name || "").toLowerCase();
+  if (/nightly/.test(tag)) return "nightly";
+  if (/(^|[-_.])(beta|alpha|rc|preview)/.test(tag) || x.prerelease)
+    return "beta";
+  return "stable";
+};
+
+let releases = [];
+let channel = "stable";
+
+const labels = {};
+for (const id in kinds) {
+  labels[id] = $(id).textContent;
+  $(id).href = REPO ? REPO.replace(/\/$/, "") + "/releases" : "#releases";
+}
+
+function renderChannels() {
+  [...$("channels").children].forEach((b) => {
+    const c = b.dataset.channel;
+    const n = releases.filter((x) => channelOf(x) === c).length;
+    b.textContent = CHANNELS[c] + (n ? ` (${n})` : "");
+    b.setAttribute("aria-pressed", c === channel);
+  });
+}
+
+function renderChannel() {
+  const repoUrl = REPO ? REPO.replace(/\/$/, "") : "";
+  const list = releases.filter((x) => channelOf(x) === channel);
+  const latest = list[0];
+  const name = CHANNELS[channel];
+  if (latest) {
+    const date = latest.published_at || latest.created_at;
+    $("latest").textContent =
+      `Canal ${name} : ${latest.tag_name}` +
+      (date
+        ? ` — ${new Date(date).toLocaleDateString("fr-FR", { dateStyle: "long" })}`
+        : "");
+    for (const id in kinds) {
+      const a = (latest.assets || []).find((x) => kinds[id](x.name));
+      const relUrl =
+        latest.html_url || `${repoUrl}/releases/tag/${latest.tag_name}`;
+      $(id).href = a ? a.browser_download_url : relUrl;
+      $(id).textContent = a ? labels[id] : "Voir la release";
+    }
+  } else {
+    $("latest").textContent = `Aucune version ${name} publiée pour l'instant.`;
+    for (const id in kinds) {
+      $(id).href = repoUrl ? repoUrl + "/releases" : "#releases";
+      $(id).textContent = labels[id];
+    }
+  }
+  if (list.length) {
+    $("log").replaceChildren(
+      ...list.map((x) => {
+        const li = document.createElement("li"),
+          head = document.createElement("div"),
+          h = document.createElement("a"),
+          badge = document.createElement("span"),
+          time = document.createElement("time"),
+          p = document.createElement("pre");
+        const when = x.published_at || x.created_at;
+        const c = channelOf(x);
+        head.className = "loghead";
+        h.href = x.html_url;
+        h.textContent = x.tag_name;
+        badge.className = "badge " + c;
+        badge.textContent = CHANNELS[c];
+        if (when) {
+          time.dateTime = when;
+          time.textContent = new Date(when).toLocaleDateString("fr-FR", {
+            dateStyle: "long",
+          });
+        }
+        head.append(h, badge, time);
+        p.textContent = x.body || "";
+        li.append(head, p);
+        return li;
+      }),
+    );
+  } else {
+    const li = document.createElement("li");
+    li.textContent = releases.length
+      ? `Aucune version ${name} publiée pour l'instant.`
+      : "Les versions publiées sur GitHub apparaîtront ici.";
+    $("log").replaceChildren(li);
+  }
+}
 
 async function loadReleases() {
   if (!REPO) return;
   try {
     const r = await fetch(
-      `https://api.github.com/repos/${slug}/releases?per_page=10`,
+      `https://api.github.com/repos/${slug}/releases?per_page=100`,
     );
     if (!r.ok) throw new Error(r.status);
-    const list = (await r.json()).filter((x) => !x.draft);
-    const latest = list.find((x) => !x.prerelease);
-    if (latest) {
-      $("latest").textContent = `Dernière version : ${latest.tag_name}`;
-      for (const id in kinds) {
-        const a = latest.assets.find((x) => kinds[id](x.name));
-        if (a) $(id).href = a.browser_download_url;
-      }
-    }
-    if (list.length)
-      $("log").replaceChildren(
-        ...list.map((x) => {
-          const li = document.createElement("li"),
-            h = document.createElement("a"),
-            p = document.createElement("pre");
-          h.href = x.html_url;
-          h.textContent = `${x.tag_name}, ${new Date(x.published_at).toLocaleDateString("fr-FR", { dateStyle: "long" })}`;
-          p.textContent = x.body || "";
-          li.append(h, p);
-          return li;
-        }),
+    releases = (await r.json())
+      .filter((x) => !x.draft)
+      .sort(
+        (a, b) =>
+          new Date(b.published_at || b.created_at) -
+          new Date(a.published_at || a.created_at),
       );
+    if (!releases.some((x) => channelOf(x) === channel))
+      channel =
+        ["stable", "beta", "nightly"].find((c) =>
+          releases.some((x) => channelOf(x) === c),
+        ) || "stable";
+    renderChannels();
+    renderChannel();
   } catch {
-    $("log").firstElementChild.textContent =
+    $("latest").textContent = "Impossible de charger les versions publiées.";
+    const li = document.createElement("li");
+    li.textContent =
       "Impossible de charger l'historique. Consultez la page Releases du dépôt sur GitHub.";
+    $("log").replaceChildren(li);
   }
 }
+
+$("channels").onclick = (e) => {
+  const btn = e.target.closest("button[data-channel]");
+  if (!btn) return;
+  channel = btn.dataset.channel;
+  renderChannels();
+  renderChannel();
+};
+
 loadReleases();
 
 function route() {
