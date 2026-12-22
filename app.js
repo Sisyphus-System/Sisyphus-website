@@ -3,12 +3,15 @@ const REPO = "https://github.com/Sisyphus-System/Sisyphus";
 if (REPO) document.querySelectorAll(".gh").forEach((a) => (a.href = REPO));
 
 const $ = (id) => document.getElementById(id);
-for (let i = 0; i < 1400; i++) {
-  // bordure de pixels, plus clairsemée sur la première rangée
-  const b = document.createElement("b");
-  b.style.animationDelay = -((i * 37) % 36) / 10 + "s";
-  if (i < 60 && i % 3) b.style.visibility = "hidden";
-  $("pix").append(b);
+const pix = $("pix");
+if (pix) {
+  for (let i = 0; i < 1400; i++) {
+    // bordure de pixels, plus clairsemée sur la première rangée
+    const b = document.createElement("b");
+    b.style.animationDelay = -((i * 37) % 36) / 10 + "s";
+    if (i < 60 && i % 3) b.style.visibility = "hidden";
+    pix.append(b);
+  }
 }
 
 // Page Releases : lit les releases GitHub et associe chaque fichier à son bouton.
@@ -172,6 +175,7 @@ function route() {
 addEventListener("hashchange", route);
 route();
 
+if ($("go")) {
 const saved = window.claude?.hot?.data ?? {};
 let elapsed = window.claude?.hot?.data?.elapsed ?? 0,
   laps = window.claude?.hot?.data?.laps ?? [],
@@ -326,3 +330,4 @@ drawLaps();
   b.setAttribute("aria-pressed", b.dataset.m * 60 === total),
 );
 show(tab);
+}
