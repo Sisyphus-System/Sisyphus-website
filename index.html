@@ -3,15 +3,35 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <!-- Dans <head> : remplace la balise <title> actuelle -->
     <title>Minuteur Pomodoro et chronomètre open source | Sisyphus</title>
     <meta
       name="description"
-      content="Application open source pour Windows et Linux : minuteur pomodoro et chronomètre avec tours, pour rester concentré une session à la fois."
+      content="Sisyphus, minuteur Pomodoro et chronomètre open source pour Windows et Linux. Gratuit, avec sessions de 25 minutes et pauses pour rester concentré."
     />
     <link rel="canonical" href="https://www.sisyphusapp.us.ci/" />
+    <meta name="robots" content="index, follow" />
+    <meta name="application-name" content="Sisyphus" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f3f1ee" />
+    <script>
+      // Applique le thème avant le premier rendu pour éviter tout flash clair/sombre.
+      (() => {
+        let theme = "light";
+        try {
+          const saved = localStorage.getItem("sisyphus-theme");
+          if (saved === "light" || saved === "dark") theme = saved;
+          else if (matchMedia("(prefers-color-scheme: dark)").matches)
+            theme = "dark";
+        } catch {}
+        document.documentElement.dataset.theme = theme;
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.content = theme === "dark" ? "#14110f" : "#f3f1ee";
+      })();
+    </script>
+    <link rel="apple-touch-icon" href="128x128.png" />
 
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Sisyphus" />
     <meta property="og:locale" content="fr_FR" />
     <meta property="og:url" content="https://www.sisyphusapp.us.ci/" />
     <meta
@@ -20,24 +40,131 @@
     />
     <meta
       property="og:description"
-      content="Poussez votre rocher, une session à la fois. Pour Windows et Linux."
+      content="Poussez votre rocher, une session à la fois. Gratuit et open source pour Windows et Linux."
     />
     <meta
       property="og:image"
-      content="https://www.sisyphusapp.us.ci/128x128.png"
+      content="https://www.sisyphusapp.us.ci/og-image.png"
     />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Sisyphus — minuteur Pomodoro et chronomètre open source pour Windows et Linux."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Sisyphus, minuteur Pomodoro et chronomètre open source"
+    />
+    <meta
+      name="twitter:description"
+      content="Poussez votre rocher, une session à la fois. Gratuit et open source pour Windows et Linux."
+    />
+    <meta
+      name="twitter:image"
+      content="https://www.sisyphusapp.us.ci/og-image.png"
+    />
+    <meta
+      name="twitter:image:alt"
+      content="Sisyphus — minuteur Pomodoro et chronomètre open source pour Windows et Linux."
+    />
 
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        "name": "Sisyphus",
-        "url": "https://www.sisyphusapp.us.ci/",
-        "description": "Minuteur pomodoro et chronomètre open source.",
-        "applicationCategory": "UtilitiesApplication",
-        "operatingSystem": "Windows, Linux",
-        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://www.sisyphusapp.us.ci/#website",
+            "url": "https://www.sisyphusapp.us.ci/",
+            "name": "Sisyphus",
+            "description": "Minuteur Pomodoro et chronomètre open source pour Windows et Linux.",
+            "inLanguage": "fr-FR"
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://www.sisyphusapp.us.ci/#application",
+            "name": "Sisyphus",
+            "url": "https://www.sisyphusapp.us.ci/",
+            "description": "Application open source de concentration : minuteur Pomodoro et chronomètre avec tours, pour Windows et Linux.",
+            "applicationCategory": "UtilitiesApplication",
+            "applicationSubCategory": "Productivity",
+            "operatingSystem": "Windows, Linux",
+            "inLanguage": "fr-FR",
+            "isAccessibleForFree": true,
+            "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+            "downloadUrl": "https://github.com/Sisyphus-System/Sisyphus/releases",
+            "sameAs": "https://github.com/Sisyphus-System/Sisyphus",
+            "featureList": [
+              "Minuteur Pomodoro",
+              "Chronomètre avec tours",
+              "Open source sous licence GPL-3.0"
+            ],
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "EUR"
+            },
+            "isPartOf": { "@id": "https://www.sisyphusapp.us.ci/#website" }
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://www.sisyphusapp.us.ci/#faq",
+            "inLanguage": "fr-FR",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Sisyphus est-il gratuit ?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Oui. Sisyphus est une application libre et gratuite, publiée sous licence GPL-3.0. Le code source est disponible sur GitHub."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Sur quels systèmes d'exploitation fonctionne-t-il ?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Sisyphus est disponible pour Windows (amd64) et Linux (AppImage amd64). Les fichiers se téléchargent depuis la page Releases."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Quelle est la différence entre le minuteur Pomodoro et le chronomètre ?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Le minuteur Pomodoro rythme les sessions de 25 minutes et les pauses de 5 minutes, avec une pause longue après quatre sessions. Le chronomètre mesure une tâche sans limite de durée et permet d'enregistrer des tours."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Comment installer Sisyphus ?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Sur Windows, téléchargez l'installeur puis lancez-le. Sur Linux, téléchargez l'AppImage, rendez le fichier exécutable, puis lancez-le."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Sisyphus est-il open source ?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Oui. Le code est public sur GitHub sous licence GPL-3.0. Vous pouvez proposer une idée, signaler un bug ou contribuer via les issues et les pull requests."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Que sont les canaux Stable, Beta et Nightly ?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Ce sont trois niveaux de publication : Stable pour les versions validées, Beta pour les préversions et Nightly pour les builds de développement. La page Releases sélectionne automatiquement le canal le plus stable disponible."
+                }
+              }
+            ]
+          }
+        ]
       }
     </script>
 
@@ -47,8 +174,10 @@
     />
     <meta
       name="claude:search"
-      content="Page de présentation de Sisyphus, une application open source de concentration avec pomodoro et chronomètre. On peut essayer le minuteur et le chronomètre, qui font monter un rocher sur une pente. Design clair et orange avec animations."
+      content="Page de présentation de Sisyphus, une application open source de concentration avec minuteur pomodoro et chronomètre, gratuite pour Windows et Linux. Design clair et sombre, accent orange et illustrations animées."
     />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap"
       rel="stylesheet"
@@ -57,18 +186,131 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <nav class="w">
-      <a class="logo" href="#accueil"
-        ><img src="128x128.png" width="38" height="38" alt="" />Sisyphus</a
-      >
-      <div class="links">
-        <a href="#fonctions">Fonctions</a><a href="#methode">Méthode</a
-        ><a href="#opensource">Open source</a><a href="#releases">Releases</a>
-      </div>
-      <a class="btn o" href="#releases">Télécharger</a>
-    </nav>
+    <a class="skip" href="#contenu">Aller au contenu</a>
+    <header class="site-header">
+      <nav class="w" aria-label="Navigation principale">
+        <a class="logo" href="#home"
+          ><img src="128x128.png" width="38" height="38" alt="" />Sisyphus</a
+        >
+        <div class="links" id="site-links">
+          <a href="#fonctions">Fonctions</a><a href="#methode">Méthode</a
+          ><a href="#opensource">Open source</a><a href="#releases">Releases</a>
+          <a class="btn o menu-cta" href="#releases">
+            <svg
+              viewBox="0 0 24 24"
+              width="16"
+              height="16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16" />
+            </svg>
+            Télécharger Sisyphus
+          </a>
+        </div>
+        <div class="nav-actions">
+          <button
+            class="icon-btn theme-toggle"
+            id="theme-toggle"
+            type="button"
+            aria-label="Mode sombre"
+            aria-pressed="false"
+            title="Activer le mode sombre"
+          >
+            <svg
+              class="icon-moon"
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z" />
+            </svg>
+            <svg
+              class="icon-sun"
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
+              />
+            </svg>
+          </button>
+          <a class="btn o nav-download" href="#releases">
+            <svg
+              viewBox="0 0 24 24"
+              width="16"
+              height="16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16" />
+            </svg>
+            Télécharger
+          </a>
+          <button
+            class="icon-btn menu-toggle"
+            id="menu-toggle"
+            type="button"
+            aria-label="Ouvrir le menu"
+            aria-expanded="false"
+            aria-controls="site-links"
+            title="Ouvrir le menu"
+          >
+            <svg
+              class="icon-menu"
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+            <svg
+              class="icon-close"
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+        </div>
+      </nav>
+    </header>
 
-    <main id="home">
+    <main id="contenu" tabindex="-1">
+      <div id="home">
       <header class="hero">
         <svg
           class="deco"
@@ -77,34 +319,34 @@
           aria-hidden="true"
         >
           <path
+            class="deco-ink"
             d="M75 30V10M55 10h40M119 46l12-12"
-            stroke="#404040"
             stroke-width="10"
             stroke-linecap="round"
             fill="none"
           />
           <circle
+            class="deco-face deco-ring"
             cx="75"
             cy="90"
             r="62"
-            fill="#fff"
-            stroke="#f98639"
             stroke-width="14"
           />
           <path
+            class="deco-tick"
             d="M75 42v10M123 90h-10M75 138v-10M27 90h10"
-            stroke="#606060"
             stroke-width="5"
             stroke-linecap="round"
+            fill="none"
           />
           <path
-            class="hand"
+            class="hand deco-hand"
             d="M75 90V50"
-            stroke="#15120f"
             stroke-width="6"
             stroke-linecap="round"
+            fill="none"
           />
-          <circle cx="75" cy="90" r="8" fill="#404040" />
+          <circle class="deco-dot" cx="75" cy="90" r="8" />
         </svg>
         <svg
           class="deco"
@@ -113,33 +355,36 @@
           aria-hidden="true"
         >
           <path
+            class="deco-face deco-tick"
             d="M35 22h80c0 40-28 55-32 73 4 18 32 33 32 73H35c0-40 28-55 32-73-4-18-32-33-32-73Z"
-            fill="#fff"
-            stroke="#606060"
             stroke-width="6"
             stroke-linejoin="round"
           />
           <path
-            class="drain"
+            class="drain deco-accent-fill"
             d="M48 50h54c-7 18-22 27-27 39-5-12-20-21-27-39Z"
-            fill="#f98639"
           />
-          <path class="flow" d="M75 89v72" stroke="#f98639" stroke-width="4" />
           <path
-            class="sand"
+            class="flow deco-accent"
+            d="M75 89v72"
+            stroke-width="4"
+            fill="none"
+          />
+          <path
+            class="sand deco-accent-fill"
             d="M42 165c4-22 20-32 33-40 13 8 29 18 33 40Z"
-            fill="#f98639"
           />
           <path
+            class="deco-ink"
             d="M22 18h106M22 172h106"
-            stroke="#404040"
             stroke-width="14"
             stroke-linecap="round"
+            fill="none"
           />
         </svg>
         <div class="w">
           <p class="eyebrow">Open source · Pomodoro et chronomètre</p>
-          <h1>
+          <h1 id="home-title" tabindex="-1">
             <span style="--i: 0">Poussez</span>
             <span style="--i: 1">votre</span>
             <span style="--i: 2"><em>rocher,</em></span>
@@ -148,27 +393,125 @@
             <span style="--i: 7">fois.</span>
           </h1>
           <p class="lead">
-            Sisyphus vous aide à rester concentré : un minuteur pomodoro pour
+            Sisyphus vous aide à rester concentré&nbsp;: un minuteur pomodoro pour
             rythmer le travail, un chronomètre pour mesurer le temps que vous y
             consacrez.
           </p>
           <div class="cta">
-            <a class="btn o" href="#releases">Telecharger Sisyphus</a
-            ><a class="btn k gh" href="#opensource">Code sur GitHub →</a>
+            <a class="btn o" href="#releases">
+              <svg
+                viewBox="0 0 24 24"
+                width="18"
+                height="18"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16" />
+              </svg>
+              Télécharger Sisyphus
+            </a>
+            <a
+              class="btn g gh"
+              href="https://github.com/Sisyphus-System/Sisyphus"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                width="17"
+                height="17"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.73.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.78 1.05.78 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"
+                />
+              </svg>
+              Code sur GitHub
+            </a>
           </div>
-          <p class="small">
-            Le code est ouvert : lisez-le, modifiez-le, améliorez-le.
-          </p>
+          <ul class="hero-facts" role="list" aria-label="Points clés">
+            <li>
+              <svg
+                viewBox="0 0 24 24"
+                width="15"
+                height="15"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m5 12.5 4.5 4.5L19 7.5" />
+              </svg>
+              Windows et Linux
+            </li>
+            <li>
+              <svg
+                viewBox="0 0 24 24"
+                width="15"
+                height="15"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m5 12.5 4.5 4.5L19 7.5" />
+              </svg>
+              Open source · GPL-3.0
+            </li>
+            <li>
+              <svg
+                viewBox="0 0 24 24"
+                width="15"
+                height="15"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m5 12.5 4.5 4.5L19 7.5" />
+              </svg>
+              Gratuit
+            </li>
+          </ul>
         </div>
       </header>
 
-      <section class="w block" id="fonctions">
-        <h2>Deux outils, un seul but</h2>
+      <section
+        class="w block"
+        id="fonctions"
+        aria-labelledby="fonctions-title"
+      >
+        <p class="kicker">01 — Fonctions</p>
+        <h2 id="fonctions-title">Deux outils, un seul but</h2>
         <p class="sub">
           Rien qui vous distraie de ce que vous êtes venu faire.
         </p>
         <div class="grid">
           <article class="feat">
+            <span class="feat-icon" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                width="26"
+                height="26"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="13" r="8" />
+                <path d="M12 9v4l2.5 2.5M9 2h6M12 2v3" />
+              </svg>
+            </span>
             <h3>Minuteur pomodoro</h3>
             <p>
               Travaillez 25 minutes sans interruption, puis soufflez 5 minutes.
@@ -176,6 +519,22 @@
             </p>
           </article>
           <article class="feat">
+            <span class="feat-icon" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                width="26"
+                height="26"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M6 3h12M6 21h12M7 3c0 4 3 6 5 9-2 3-5 5-5 9M17 3c0 4-3 6-5 9 2 3 5 5 5 9"
+                />
+              </svg>
+            </span>
             <h3>Chronomètre</h3>
             <p>
               Mesurez une tâche sans limite de durée et marquez des tours pour
@@ -183,6 +542,20 @@
             </p>
           </article>
           <article class="feat">
+            <span class="feat-icon" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                width="26"
+                height="26"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16" />
+              </svg>
+            </span>
             <h3>Open source</h3>
             <p>
               Le code est public. Proposez une idée, corrigez un bug ou adaptez
@@ -192,51 +565,260 @@
         </div>
       </section>
 
-      <section class="w block" id="methode">
-        <h2>La montée, étape par étape</h2>
+      <section class="w block" id="methode" aria-labelledby="methode-title">
+        <p class="kicker">02 — Méthode</p>
+        <h2 id="methode-title">La montée, étape par étape</h2>
         <p class="sub">
           La méthode Pomodoro découpe le travail en petites pentes faciles à
           gravir.
         </p>
-        <ol class="steps">
-          <li style="--h: 150px">
-            <b>1. Choisir</b>Une seule tâche, notée clairement.
+        <ol class="steps" role="list">
+          <li style="--h: 172px">
+            <span class="step-num" aria-hidden="true">01</span>
+            <h3>Choisir</h3>
+            <p>Une seule tâche, notée clairement.</p>
           </li>
-          <li style="--h: 185px">
-            <b>2. Pousser</b>25 minutes de concentration.
+          <li style="--h: 206px">
+            <span class="step-num" aria-hidden="true">02</span>
+            <h3>Pousser</h3>
+            <p>25 minutes de concentration.</p>
           </li>
-          <li style="--h: 220px">
-            <b>3. Souffler</b>5 minutes loin de la tâche.
+          <li style="--h: 240px">
+            <span class="step-num" aria-hidden="true">03</span>
+            <h3>Souffler</h3>
+            <p>5 minutes loin de la tâche.</p>
           </li>
-          <li style="--h: 255px">
-            <b>4. Recommencer</b>Après 4 sessions, une longue pause de 15 à 30
-            minutes.
+          <li style="--h: 274px">
+            <span class="step-num" aria-hidden="true">04</span>
+            <h3>Recommencer</h3>
+            <p>Après 4 sessions, une longue pause de 15 à 30 minutes.</p>
           </li>
         </ol>
       </section>
 
-      <section class="w block" id="opensource">
+      <section
+        class="w block"
+        id="opensource"
+        aria-labelledby="opensource-title"
+      >
         <div class="os">
-          <div>
-            <h2>Construisons-le ensemble</h2>
+          <div class="os-copy">
+            <p class="kicker">03 — Open source</p>
+            <h2 id="opensource-title">
+              <span class="nowrap">Construisons-le</span> ensemble
+            </h2>
             <p>
               Chaque contribution compte : code, design, traduction ou simple
               retour d'utilisation.
             </p>
-            <a class="btn o gh" href="#opensource">Voir sur GitHub</a>
+            <ul class="os-points" role="list">
+              <li>
+                <svg
+                  viewBox="0 0 24 24"
+                  width="15"
+                  height="15"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m5 12.5 4.5 4.5L19 7.5" />
+                </svg>
+                Licence GPL-3.0
+              </li>
+              <li>
+                <svg
+                  viewBox="0 0 24 24"
+                  width="15"
+                  height="15"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m5 12.5 4.5 4.5L19 7.5" />
+                </svg>
+                Code public sur GitHub
+              </li>
+              <li>
+                <svg
+                  viewBox="0 0 24 24"
+                  width="15"
+                  height="15"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m5 12.5 4.5 4.5L19 7.5" />
+                </svg>
+                Issues et pull requests ouvertes
+              </li>
+            </ul>
+            <a
+              class="btn o gh"
+              href="https://github.com/Sisyphus-System/Sisyphus"
+              >Voir sur GitHub</a
+            >
           </div>
-          <pre>
-git clone https://github.com/VOTRE-COMPTE/sisyphus.git
-cd sisyphus
-git checkout -b mon-idee</pre
-          >
+          <div class="code-card">
+            <div class="code-bar">
+              <span class="code-dots" aria-hidden="true"
+                ><i></i><i></i><i></i
+              ></span>
+              <span class="code-name">bash</span>
+              <button
+                class="copy-btn"
+                id="copy-code"
+                type="button"
+                aria-label="Copier les commandes"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="14"
+                  height="14"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="9" y="9" width="12" height="12" rx="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                <span id="copy-label">Copier</span>
+              </button>
+              <span
+                class="sr-only"
+                id="copy-status"
+                role="status"
+                aria-live="polite"
+              ></span>
+            </div>
+            <pre><code id="clone-code">git clone https://github.com/Sisyphus-System/Sisyphus.git
+cd Sisyphus
+git checkout -b mon-idee</code></pre>
+          </div>
         </div>
       </section>
-    </main>
 
-    <main class="w rel" id="releases" hidden>
-      <h1>Télécharger Sisyphus</h1>
-      <p class="sub" id="latest">
+      <section class="w block" id="faq" aria-labelledby="faq-title">
+        <p class="kicker">04 — Questions</p>
+        <h2 id="faq-title">Questions fréquentes</h2>
+        <p class="sub">
+          Tout ce qu'il faut savoir avant de lancer votre première session.
+        </p>
+        <div class="faq">
+          <details class="faq-item">
+            <summary>
+              <h3>Sisyphus est-il gratuit ?</h3>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <p>
+              Oui. Sisyphus est une application libre et gratuite, publiée sous
+              licence GPL-3.0. Le code source est disponible sur GitHub.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <h3>Sur quels systèmes d'exploitation fonctionne-t-il ?</h3>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <p>
+              Sisyphus est disponible pour Windows (amd64) et Linux (AppImage
+              amd64). Les fichiers se téléchargent depuis la page Releases.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <h3>
+                Quelle est la différence entre le minuteur Pomodoro et le
+                chronomètre ?
+              </h3>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <p>
+              Le minuteur Pomodoro rythme les sessions de 25 minutes et les
+              pauses de 5 minutes, avec une pause longue après quatre sessions.
+              Le chronomètre mesure une tâche sans limite de durée et permet
+              d'enregistrer des tours.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <h3>Comment installer Sisyphus ?</h3>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <p>
+              Sur Windows, téléchargez l'installeur puis lancez-le. Sur Linux,
+              téléchargez l'AppImage, rendez le fichier exécutable, puis
+              lancez-le.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <h3>Sisyphus est-il open source ?</h3>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <p>
+              Oui. Le code est public sur GitHub sous licence GPL-3.0. Vous
+              pouvez proposer une idée, signaler un bug ou contribuer via les
+              issues et les pull requests.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <h3>Que sont les canaux Stable, Beta et Nightly ?</h3>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <p>
+              Ce sont trois niveaux de publication : Stable pour les versions
+              validées, Beta pour les préversions et Nightly pour les builds de
+              développement. La page Releases sélectionne automatiquement le
+              canal le plus stable disponible.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="w block" id="telecharger" aria-labelledby="cta-title">
+        <div class="cta-band">
+          <div class="cta-copy">
+            <p class="kicker">Prêt à gravir la pente ?</p>
+            <h2 id="cta-title">Lancez votre prochaine session.</h2>
+            <p>Gratuit, open source et disponible pour Windows et Linux.</p>
+          </div>
+          <a class="btn k" href="#releases">
+            <svg
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16" />
+            </svg>
+            Télécharger Sisyphus
+          </a>
+        </div>
+      </section>
+      </div>
+
+      <section class="w rel" id="releases" hidden aria-labelledby="releases-title">
+        <p class="kicker">Releases</p>
+        <h1 id="releases-title" tabindex="-1">Télécharger Sisyphus</h1>
+      <p class="sub" id="latest" aria-live="polite">
         Choisissez la version adaptée à votre ordinateur.
       </p>
       <div
@@ -257,42 +839,69 @@ git checkout -b mon-idee</pre
       </div>
       <div class="dl">
         <article style="--i: 0">
-          <h2 class="platform-title">
-            <svg class="platform-icon" viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                fill="currentColor"
-                d="M1 4.2 10.4 3v8.2H1V4.2Zm10.6-1.4L23 1v10.2H11.6V2.8ZM1 12.4h9.4v8.2L1 19.3v-6.9Zm10.6 0H23v10.2l-11.4-1.8V12.4Z"
-              />
-            </svg>
-            Windows
-          </h2>
-          <p>amd64 : la plupart des PC, processeurs Intel et AMD.</p>
-          <a class="btn o" id="win64">Télécharger amd64</a>
+          <div class="dl-head">
+            <div class="dl-title">
+              <span class="dl-icon" aria-hidden="true">
+                <svg class="platform-icon" viewBox="0 0 24 24">
+                  <path
+                    fill="currentColor"
+                    d="M1 4.2 10.4 3v8.2H1V4.2Zm10.6-1.4L23 1v10.2H11.6V2.8ZM1 12.4h9.4v8.2L1 19.3v-6.9Zm10.6 0H23v10.2l-11.4-1.8V12.4Z"
+                  />
+                </svg>
+              </span>
+              <h2>Windows</h2>
+            </div>
+            <span class="dl-arch">amd64</span>
+          </div>
+          <p>
+            La plupart des PC, processeurs Intel et AMD. Téléchargez l'installeur,
+            puis lancez-le.
+          </p>
+          <a
+            class="btn o"
+            id="win64"
+            href="https://github.com/Sisyphus-System/Sisyphus/releases"
+            >Télécharger amd64</a
+          >
         </article>
-        <article style="--i: 2">
-          <h2 class="platform-title">
-            <img
-              class="platform-icon"
-              src="linux.svg"
-              width="24"
-              height="24"
-              alt=""
-            />
-            Linux
-          </h2>
-          <p>AppImage : rendez le fichier exécutable, puis lancez-le.</p>
-          <a class="btn o" id="appimage">Télécharger l'AppImage</a>
+        <article style="--i: 1">
+          <div class="dl-head">
+            <div class="dl-title">
+              <span class="dl-icon dl-icon-linux" aria-hidden="true">
+                <img
+                  class="platform-icon"
+                  src="linux.svg"
+                  width="26"
+                  height="26"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                />
+              </span>
+              <h2>Linux</h2>
+            </div>
+            <span class="dl-arch">AppImage</span>
+          </div>
+          <p>Rendez le fichier exécutable, puis lancez-le.</p>
+          <a
+            class="btn o"
+            id="appimage"
+            href="https://github.com/Sisyphus-System/Sisyphus/releases"
+            >Télécharger l'AppImage</a
+          >
         </article>
       </div>
-      <h2>Historique des versions</h2>
-      <ul class="log" id="log">
-        <li>Les versions publiées sur GitHub apparaîtront ici.</li>
+      <h2 class="log-title">Historique des versions</h2>
+      <ul class="log" id="log" role="list">
+        <li class="empty">Les versions publiées sur GitHub apparaîtront ici.</li>
       </ul>
+      </section>
     </main>
     <dialog
       class="download-dialog"
       id="download-dialog"
       aria-labelledby="download-title"
+      aria-describedby="download-desc"
     >
       <div class="download-card">
         <button
@@ -303,20 +912,74 @@ git checkout -b mon-idee</pre
         >
           &times;
         </button>
+        <span class="download-badge" aria-hidden="true">
+          <svg
+            viewBox="0 0 24 24"
+            width="22"
+            height="22"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16" />
+          </svg>
+        </span>
         <p class="eyebrow">Téléchargement lancé</p>
         <h2 id="download-title">Votre fichier arrive</h2>
-        <p>
-          Le téléchargement devrait commencer automatiquement. S’il ne démarre
+        <p id="download-desc">
+          Le téléchargement devrait commencer automatiquement. S'il ne démarre
           pas, vous pouvez le lancer avec le bouton ci-dessous.
         </p>
-        <a class="btn o" id="download-fallback">Relancer le téléchargement</a>
+        <a
+          class="btn o"
+          id="download-fallback"
+          href="https://github.com/Sisyphus-System/Sisyphus/releases"
+          >Relancer le téléchargement</a
+        >
         <button class="download-dismiss" id="download-dismiss" type="button">
           Fermer
         </button>
       </div>
     </dialog>
-    <footer>
-      <q>Il faut imaginer Sisyphe heureux.</q>Albert Camus, Le Mythe de Sisyphe
+    <footer class="site-footer">
+      <figure class="w footer-quote">
+        <blockquote>
+          <p>Il faut imaginer Sisyphe heureux.</p>
+        </blockquote>
+        <figcaption>
+          Albert Camus, <cite>Le Mythe de Sisyphe</cite>
+        </figcaption>
+      </figure>
+      <div class="w footer-bar">
+        <div class="footer-brand">
+          <a class="logo" href="#home"
+            ><img
+              src="128x128.png"
+              width="30"
+              height="30"
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />Sisyphus</a
+          >
+          <p>Minuteur pomodoro et chronomètre open source.</p>
+        </div>
+        <nav class="footer-links" aria-label="Liens de pied de page">
+          <a href="#fonctions">Fonctions</a>
+          <a href="#methode">Méthode</a>
+          <a href="#faq">FAQ</a>
+          <a href="#releases">Releases</a>
+          <a class="gh" href="https://github.com/Sisyphus-System/Sisyphus"
+            >GitHub</a
+          >
+        </nav>
+      </div>
+      <div class="w footer-bottom">
+        <p>© 2026 Sisyphus · Licence GPL-3.0</p>
+        <p>Pour Windows et Linux</p>
+      </div>
     </footer>
 
     <script src="app.js"></script>

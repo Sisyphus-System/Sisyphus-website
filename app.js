@@ -3,15 +3,152 @@ const REPO = "https://github.com/Sisyphus-System/Sisyphus";
 if (REPO) document.querySelectorAll(".gh").forEach((a) => (a.href = REPO));
 
 const $ = (id) => document.getElementById(id);
-const pix = $("pix");
-if (pix) {
-  for (let i = 0; i < 1400; i++) {
-    // bordure de pixels, plus clairsemée sur la première rangée
-    const b = document.createElement("b");
-    b.style.animationDelay = -((i * 37) % 36) / 10 + "s";
-    if (i < 60 && i % 3) b.style.visibility = "hidden";
-    pix.append(b);
+const root = document.documentElement;
+
+// Thème clair / sombre : mémorisé, sinon suit la préférence système.
+const THEME_KEY = "sisyphus-theme";
+const themeToggle = $("theme-toggle");
+const themeMeta = document.querySelector('meta[name="theme-color"]');
+const darkQuery = matchMedia("(prefers-color-scheme: dark)");
+
+function storedTheme() {
+  try {
+    const value = localStorage.getItem(THEME_KEY);
+    return value === "light" || value === "dark" ? value : null;
+  } catch {
+    return null;
   }
+}
+
+function applyTheme(theme, persist = false) {
+  const dark = theme === "dark";
+  root.dataset.theme = dark ? "dark" : "light";
+  root.style.colorScheme = dark ? "dark" : "light";
+  if (themeMeta) themeMeta.content = dark ? "#14110f" : "#f3f1ee";
+  if (themeToggle) {
+    themeToggle.setAttribute("aria-pressed", String(dark));
+    themeToggle.title = dark
+      ? "Désactiver le mode sombre"
+      : "Activer le mode sombre";
+  }
+  if (persist) {
+    try {
+      localStorage.setItem(THEME_KEY, root.dataset.theme);
+    } catch {
+      // Stockage indisponible (navigation privée) : le thème reste actif pour la page.
+    }
+  }
+}
+
+applyTheme(root.dataset.theme === "dark" ? "dark" : "light");
+if (themeToggle) {
+  themeToggle.addEventListener("click", () => {
+    applyTheme(root.dataset.theme === "dark" ? "light" : "dark", true);
+  });
+}
+darkQuery.addEventListener?.("change", (event) => {
+  if (!storedTheme()) applyTheme(event.matches ? "dark" : "light");
+});
+
+// En-tête : ajoute une ombre dès que la page défile.
+const header = document.querySelector(".site-header");
+if (header) {
+  const onScroll = () => header.classList.toggle("scrolled", scrollY > 8);
+  addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+}
+
+// Menu mobile : bouton accessible, fermeture au clavier, au clic extérieur et au changement de taille.
+const menuToggle = $("menu-toggle");
+const siteLinks = $("site-links");
+function setMenu(open) {
+  if (!header || !menuToggle) return;
+  header.classList.toggle("menu-open", open);
+  menuToggle.setAttribute("aria-expanded", String(open));
+  const label = open ? "Fermer le menu" : "Ouvrir le menu";
+  menuToggle.setAttribute("aria-label", label);
+  menuToggle.title = label;
+}
+if (header && menuToggle && siteLinks) {
+  menuToggle.addEventListener("click", () => {
+    setMenu(!header.classList.contains("menu-open"));
+  });
+  siteLinks.addEventListener("click", (event) => {
+    if (event.target.closest("a")) setMenu(false);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && header.classList.contains("menu-open")) {
+      setMenu(false);
+      menuToggle.focus();
+    }
+  });
+  document.addEventListener("click", (event) => {
+    if (
+      header.classList.contains("menu-open") &&
+      !header.contains(event.target)
+    ) {
+      setMenu(false);
+    }
+  });
+  const mobileQuery = matchMedia("(max-width: 880px)");
+  mobileQuery.addEventListener?.("change", (event) => {
+    if (!event.matches) setMenu(false);
+  });
+}
+
+// Bouton « Copier » du bloc de commandes (page d'accueil).
+const copyBtn = $("copy-code");
+if (copyBtn) {
+  const copyLabel = $("copy-label");
+  const copyStatus = $("copy-status");
+  const cloneCode = $("clone-code");
+  let copyReset = null;
+  copyBtn.onclick = async () => {
+    const text = cloneCode.textContent;
+    let ok = false;
+    try {
+      await navigator.clipboard.writeText(text);
+      ok = true;
+    } catch {
+      // Repli pour les contextes non sécurisés (file://, http://).
+      const area = document.createElement("textarea");
+      area.value = text;
+      area.setAttribute("readonly", "");
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.append(area);
+      area.select();
+      try {
+        ok = document.execCommand("copy");
+      } catch {
+        ok = false;
+      }
+      area.remove();
+    }
+    clearTimeout(copyReset);
+    copyLabel.textContent = ok ? "Copié !" : "Copie impossible";
+    copyBtn.setAttribute("aria-label", ok ? "Commandes copiées" : "Copie impossible");
+    copyBtn.classList.toggle("done", ok);
+    if (copyStatus) {
+      copyStatus.textContent = ok
+        ? "Commandes copiées dans le presse-papiers."
+        : "La copie automatique a échoué. Sélectionnez les commandes à la main.";
+    }
+    copyReset = setTimeout(() => {
+      copyLabel.textContent = "Copier";
+      copyBtn.setAttribute("aria-label", "Copier les commandes");
+      copyBtn.classList.remove("done");
+      if (copyStatus) copyStatus.textContent = "";
+    }, 2500);
+  };
+}
+
+// Hero : met en pause les illustrations animées lorsqu'elles quittent l'écran.
+const hero = document.querySelector(".hero");
+if (hero && "IntersectionObserver" in window) {
+  new IntersectionObserver(([entry]) => {
+    hero.classList.toggle("is-offscreen", !entry.isIntersecting);
+  }).observe(hero);
 }
 
 // Page Releases : lit les releases GitHub et associe chaque fichier à son bouton.
@@ -43,6 +180,7 @@ const channelOf = (x) => {
     return "beta";
   return "stable";
 };
+const dateFormat = new Intl.DateTimeFormat("fr-FR", { dateStyle: "long" });
 
 let releases = [];
 let channel = "stable";
@@ -71,9 +209,7 @@ function renderChannel() {
     const date = latest.published_at || latest.created_at;
     $("latest").textContent =
       `Canal ${name} : ${latest.tag_name}` +
-      (date
-        ? ` — ${new Date(date).toLocaleDateString("fr-FR", { dateStyle: "long" })}`
-        : "");
+      (date ? ` — ${dateFormat.format(new Date(date))}` : "");
     for (const id of downloadIds) {
       const a = (latest.assets || []).find((x) => kinds[id](x.name));
       const relUrl =
@@ -106,9 +242,7 @@ function renderChannel() {
         badge.textContent = CHANNELS[c];
         if (when) {
           time.dateTime = when;
-          time.textContent = new Date(when).toLocaleDateString("fr-FR", {
-            dateStyle: "long",
-          });
+          time.textContent = dateFormat.format(new Date(when));
         }
         head.append(h, badge, time);
         p.textContent = x.body || "";
@@ -118,15 +252,26 @@ function renderChannel() {
     );
   } else {
     const li = document.createElement("li");
-    li.textContent = releases.length
-      ? `Aucune version ${name} publiée pour l'instant.`
-      : "Les versions publiées sur GitHub apparaîtront ici.";
+    li.className = "empty";
+    if (releases.length) {
+      li.append(`Aucune version ${name} publiée pour l'instant.`);
+      const link = document.createElement("a");
+      link.className = "empty-link";
+      link.href = repoUrl ? repoUrl + "/releases" : "#releases";
+      link.textContent = "Voir les releases sur GitHub";
+      li.append(link);
+    } else {
+      li.textContent = "Les versions publiées sur GitHub apparaîtront ici.";
+    }
     $("log").replaceChildren(li);
   }
 }
 
 async function loadReleases() {
   if (!REPO) return;
+  const logEl = $("log");
+  logEl?.setAttribute("aria-busy", "true");
+  $("latest").textContent = "Chargement des versions…";
   try {
     const r = await fetch(
       `https://api.github.com/repos/${slug}/releases?per_page=100`,
@@ -149,9 +294,18 @@ async function loadReleases() {
   } catch {
     $("latest").textContent = "Impossible de charger les versions publiées.";
     const li = document.createElement("li");
-    li.textContent =
-      "Impossible de charger l'historique. Consultez la page Releases du dépôt sur GitHub.";
+    li.className = "empty";
+    li.append(
+      "Impossible de charger l'historique. Consultez la page Releases du dépôt sur GitHub.",
+    );
+    const link = document.createElement("a");
+    link.className = "empty-link";
+    link.href = REPO.replace(/\/$/, "") + "/releases";
+    link.textContent = "Ouvrir les releases sur GitHub";
+    li.append(link);
     $("log").replaceChildren(li);
+  } finally {
+    logEl?.removeAttribute("aria-busy");
   }
 }
 
@@ -163,184 +317,46 @@ $("channels").onclick = (e) => {
   renderChannel();
 };
 
+const dialog = $("download-dialog");
+let dialogTrigger = null;
 $("releases").addEventListener("click", (e) => {
   const link = e.target.closest(".dl a.btn");
   if (!link || !link.href.includes("/releases/download/")) return;
   $("download-fallback").href = link.href;
-  $("download-dialog").showModal();
+  dialogTrigger = link;
+  dialog.showModal();
 });
-$("download-close").onclick = () => $("download-dialog").close();
-$("download-dismiss").onclick = () => $("download-dialog").close();
-$("download-dialog").onclick = (e) => {
-  if (e.target === $("download-dialog")) $("download-dialog").close();
-};
+$("download-close").onclick = () => dialog.close();
+$("download-dismiss").onclick = () => dialog.close();
+dialog.addEventListener("click", (e) => {
+  if (e.target === dialog) dialog.close();
+});
+dialog.addEventListener("close", () => {
+  if (dialogTrigger && document.contains(dialogTrigger)) {
+    dialogTrigger.focus();
+  }
+  dialogTrigger = null;
+});
 
 loadReleases();
 
+let isReleases = null;
 function route() {
   const rel = location.hash === "#releases";
+  const changed = isReleases !== null && isReleases !== rel;
   $("home").hidden = rel;
   $("releases").hidden = !rel;
+  document.title = rel
+    ? "Télécharger Sisyphus | Minuteur Pomodoro open source"
+    : "Minuteur Pomodoro et chronomètre open source | Sisyphus";
   if (rel) scrollTo(0, 0);
   else if (location.hash.length > 1)
     $(location.hash.slice(1))?.scrollIntoView();
+  if (changed) {
+    const heading = rel ? $("releases-title") : $("home-title");
+    heading?.focus({ preventScroll: true });
+  }
+  isReleases = rel;
 }
 addEventListener("hashchange", route);
 route();
-
-if ($("go")) {
-const saved = window.claude?.hot?.data ?? {};
-let elapsed = window.claude?.hot?.data?.elapsed ?? 0,
-  laps = window.claude?.hot?.data?.laps ?? [],
-  since = 0,
-  ctimer = null;
-const chrono = () => elapsed + (ctimer ? Date.now() - since : 0);
-const two = (v) => String(v).padStart(2, "0");
-const fmt = (ms) => [
-  two(Math.floor(ms / 60000)),
-  two(Math.floor(ms / 1000) % 60),
-  two(Math.floor(ms / 10) % 100),
-];
-let total = saved.total ?? 1500,
-  left = saved.left ?? total,
-  tab = saved.tab ?? "P",
-  timer = null,
-  last = 0;
-window.claude?.hot?.snapshot?.(() => ({
-  total,
-  left,
-  tab,
-  elapsed: chrono(),
-  laps,
-}));
-
-function climb(p) {
-  const x = 140 + p * 520;
-  $("rock").style.transform =
-    `translate(${x}px,-44px) rotate(${(x - 140) * 1.3}deg)`;
-  $("walker").style.transform = `translateX(${x - 110}px)`;
-}
-function draw() {
-  const s = Math.ceil(left);
-  $("time").textContent =
-    String(Math.floor(s / 60)).padStart(2, "0") +
-    ":" +
-    String(s % 60).padStart(2, "0");
-  $("go").textContent = timer
-    ? "Pause"
-    : left < total && left > 0
-      ? "Reprendre"
-      : "Démarrer";
-  const t = chrono(),
-    [m, sec, cs] = fmt(t);
-  $("chrono").innerHTML = `${m}:${sec}<small>.${cs}</small>`;
-  $("cgo").textContent = ctimer ? "Pause" : t ? "Reprendre" : "Démarrer";
-  $("lap").disabled = !ctimer;
-  climb(tab === "P" ? 1 - left / total : (t % 60000) / 60000);
-}
-function stop() {
-  clearInterval(timer);
-  timer = null;
-}
-function tick() {
-  const now = Date.now();
-  left = Math.max(
-    0,
-    left - ((now - last) / 1000) * ($("fast").checked ? 60 : 1),
-  );
-  last = now;
-  if (!left) {
-    stop();
-    $("state").textContent = "Terminé. Vous êtes au sommet !";
-  }
-  draw();
-}
-$("go").onclick = () => {
-  if (timer) {
-    stop();
-    $("state").textContent = "En pause";
-  } else {
-    if (!left) left = total;
-    last = Date.now();
-    timer = setInterval(tick, 200);
-    $("state").textContent =
-      total === 1500 ? "Concentration en cours" : "Profitez de la pause";
-  }
-  draw();
-};
-$("reset").onclick = () => {
-  stop();
-  left = total;
-  $("state").textContent = "Prêt à pousser ?";
-  draw();
-};
-$("modes").onclick = (e) => {
-  const m = e.target.dataset.m;
-  if (!m) return;
-  [...$("modes").children].forEach((b) =>
-    b.setAttribute("aria-pressed", b === e.target),
-  );
-  total = m * 60;
-  $("reset").onclick();
-};
-function show(t) {
-  tab = t;
-  $("pomo").hidden = t !== "P";
-  $("count").hidden = t !== "C";
-  $("tabP").setAttribute("aria-pressed", t === "P");
-  $("tabC").setAttribute("aria-pressed", t === "C");
-  draw();
-}
-$("tabP").onclick = () => show("P");
-$("tabC").onclick = () => show("C");
-function drawLaps() {
-  $("laps").replaceChildren(
-    ...laps
-      .map((t, i) => {
-        const li = document.createElement("li"),
-          a = document.createElement("span"),
-          b = document.createElement("span"),
-          c = document.createElement("span");
-        const [m, s, cs] = fmt(t),
-          [dm, ds, dcs] = fmt(t - (laps[i - 1] ?? 0));
-        a.textContent = "Tour " + (i + 1);
-        b.textContent = `+${dm}:${ds}.${dcs}`;
-        c.textContent = `${m}:${s}.${cs}`;
-        li.append(a, b, c);
-        return li;
-      })
-      .reverse(),
-  );
-}
-$("cgo").onclick = () => {
-  if (ctimer) {
-    elapsed = chrono();
-    clearInterval(ctimer);
-    ctimer = null;
-    $("cstate").textContent = "En pause";
-  } else {
-    since = Date.now();
-    ctimer = setInterval(draw, 50);
-    $("cstate").textContent = "Une minute par montée";
-  }
-  draw();
-};
-$("lap").onclick = () => {
-  laps.push(chrono());
-  drawLaps();
-};
-$("creset").onclick = () => {
-  clearInterval(ctimer);
-  ctimer = null;
-  elapsed = 0;
-  laps = [];
-  $("cstate").textContent = "Une minute par montée";
-  drawLaps();
-  draw();
-};
-drawLaps();
-[...$("modes").children].forEach((b) =>
-  b.setAttribute("aria-pressed", b.dataset.m * 60 === total),
-);
-show(tab);
-}
