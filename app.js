@@ -32,6 +32,7 @@ const kinds = {
   appimagearm: (f) =>
     /\.appimage$/i.test(f) && /(arm64|aarch64)/i.test(f),
 };
+const downloadIds = Object.keys(kinds).filter((id) => $(id));
 // Canaux : nightly (tag contenant « nightly »), beta (beta/alpha/rc/preview ou
 // release marquée prerelease) et stable (le reste).
 const CHANNELS = { stable: "Stable", beta: "Beta", nightly: "Nightly" };
@@ -47,7 +48,7 @@ let releases = [];
 let channel = "stable";
 
 const labels = {};
-for (const id in kinds) {
+for (const id of downloadIds) {
   labels[id] = $(id).textContent;
   $(id).href = REPO ? REPO.replace(/\/$/, "") + "/releases" : "#releases";
 }
@@ -73,7 +74,7 @@ function renderChannel() {
       (date
         ? ` — ${new Date(date).toLocaleDateString("fr-FR", { dateStyle: "long" })}`
         : "");
-    for (const id in kinds) {
+    for (const id of downloadIds) {
       const a = (latest.assets || []).find((x) => kinds[id](x.name));
       const relUrl =
         latest.html_url || `${repoUrl}/releases/tag/${latest.tag_name}`;
@@ -82,7 +83,7 @@ function renderChannel() {
     }
   } else {
     $("latest").textContent = `Aucune version ${name} publiée pour l'instant.`;
-    for (const id in kinds) {
+    for (const id of downloadIds) {
       $(id).href = repoUrl ? repoUrl + "/releases" : "#releases";
       $(id).textContent = labels[id];
     }
@@ -160,6 +161,18 @@ $("channels").onclick = (e) => {
   channel = btn.dataset.channel;
   renderChannels();
   renderChannel();
+};
+
+$("releases").addEventListener("click", (e) => {
+  const link = e.target.closest(".dl a.btn");
+  if (!link || !link.href.includes("/releases/download/")) return;
+  $("download-fallback").href = link.href;
+  $("download-dialog").showModal();
+});
+$("download-close").onclick = () => $("download-dialog").close();
+$("download-dismiss").onclick = () => $("download-dialog").close();
+$("download-dialog").onclick = (e) => {
+  if (e.target === $("download-dialog")) $("download-dialog").close();
 };
 
 loadReleases();
