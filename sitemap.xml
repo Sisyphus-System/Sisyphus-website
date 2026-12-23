@@ -1,7 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://www.sisyphusapp.us.ci/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.sisyphusapp.us.ci/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.sisyphusapp.us.ci/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sisyphusapp.us.ci/" />
+  </url>
+  <url>
+    <loc>https://www.sisyphusapp.us.ci/en/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.sisyphusapp.us.ci/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.sisyphusapp.us.ci/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sisyphusapp.us.ci/" />
+  </url>
+  <url>
+    <loc>https://www.sisyphusapp.us.ci/comparatif/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.sisyphusapp.us.ci/comparatif/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.sisyphusapp.us.ci/en/comparatif/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sisyphusapp.us.ci/comparatif/" />
+  </url>
+  <url>
+    <loc>https://www.sisyphusapp.us.ci/en/comparatif/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.sisyphusapp.us.ci/comparatif/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.sisyphusapp.us.ci/en/comparatif/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sisyphusapp.us.ci/comparatif/" />
   </url>
 </urlset>

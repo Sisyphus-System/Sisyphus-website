@@ -2,6 +2,71 @@
    Plan : la pente de Sisyphe est le minuteur ; fond pierre, un seul accent orange.
    Thème clair/sombre piloté par l'attribut data-theme sur <html>. */
 
+/* Polices auto-hébergées : aucune requête vers Google Fonts (conformité RGPD).
+   Figtree et IBM Plex Mono sont publiées sous licence SIL Open Font License 1.1
+   (voir fonts/Figtree-OFL.txt et fonts/IBM-Plex-Mono-OFL.txt). */
+
+@font-face {
+  font-family: "Figtree";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("fonts/figtree-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+    U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Figtree";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("fonts/figtree-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("fonts/ibm-plex-mono-latin-ext-500-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+    U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("fonts/ibm-plex-mono-latin-ext-600-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+    U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("fonts/ibm-plex-mono-latin-600-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 :root {
   color-scheme: light;
   --bg: #f3f1ee;
@@ -161,6 +226,7 @@ summary {
   outline-offset: 3px;
 }
 #contenu:focus,
+#content:focus,
 h1[tabindex="-1"]:focus {
   outline: none;
 }
@@ -342,6 +408,9 @@ h1[tabindex="-1"]:focus {
 .menu-cta {
   display: none;
 }
+.links a.lang-mobile {
+  display: none;
+}
 .nav-actions {
   display: flex;
   align-items: center;
@@ -363,6 +432,26 @@ h1[tabindex="-1"]:focus {
     color 0.16s ease-out;
 }
 .icon-btn:hover {
+  border-color: var(--o);
+  color: var(--od);
+}
+.lang-switch {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink);
+  font: 600 12px/1 var(--m);
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  transition: border-color 0.16s ease-out, color 0.16s ease-out;
+}
+.lang-switch:hover {
   border-color: var(--o);
   color: var(--od);
 }
@@ -422,14 +511,24 @@ h1[tabindex="-1"]:focus {
   background: var(--o);
 }
 .hero h1 {
-  max-width: 14ch;
-  margin: 22px auto;
+  margin: 0 auto 22px;
   font-size: clamp(42px, 7.2vw, 86px);
   font-weight: 800;
   line-height: 0.98;
   letter-spacing: -0.035em;
 }
-.hero h1 span {
+.hero h1 .h1-eyebrow {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 22px;
+}
+.hero h1 .h1-title {
+  display: block;
+  max-width: 14ch;
+  margin-inline: auto;
+}
+.hero h1 .hero-word {
   display: inline-block;
   animation: rise 0.7s ease-out both;
   animation-delay: calc(var(--i) * 70ms);
@@ -440,7 +539,6 @@ h1[tabindex="-1"]:focus {
 }
 @keyframes rise {
   from {
-    opacity: 0;
     transform: translateY(40px) rotate(3deg);
   }
 }
@@ -660,6 +758,35 @@ h2 {
 }
 .feat:first-child p {
   color: var(--on-accent-soft);
+}
+
+/* Lien vers le comparatif, sous la grille des fonctions */
+
+.compare-cta {
+  margin-top: 26px;
+  text-align: center;
+  font-size: 15.5px;
+  font-weight: 600;
+}
+.compare-cta a {
+  display: inline-block;
+  min-height: 44px;
+  padding: 10px 4px;
+  color: var(--od);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  transition: color 0.16s ease-out;
+}
+.compare-cta a:hover {
+  color: var(--od-strong);
+}
+.compare-cta span {
+  margin-left: 6px;
+  transition: transform 0.16s ease-out;
+}
+.compare-cta a:hover span {
+  transform: translateX(3px);
 }
 
 /* Méthode */
@@ -1375,11 +1502,22 @@ h2 {
   }
 }
 
+/* En-tête : cinq liens + sélecteur de langue, on resserre avant le menu mobile */
+@media (max-width: 1080px) {
+  .links {
+    gap: 18px;
+    font-size: 15px;
+  }
+}
+
 /* Menu mobile */
 
-@media (max-width: 880px) {
+@media (max-width: 960px) {
   .menu-toggle {
     display: inline-grid;
+  }
+  .lang-switch {
+    display: none;
   }
   .site-header.menu-open {
     border-bottom-color: var(--line);
@@ -1416,6 +1554,10 @@ h2 {
   }
   .links a::after {
     display: none;
+  }
+  .links a.lang-mobile {
+    display: flex;
+    color: var(--od);
   }
   .links .menu-cta {
     display: inline-flex;

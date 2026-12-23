@@ -5,6 +5,73 @@ if (REPO) document.querySelectorAll(".gh").forEach((a) => (a.href = REPO));
 const $ = (id) => document.getElementById(id);
 const root = document.documentElement;
 
+// Libellés dynamiques selon la langue de la page (<html lang="fr"> ou "en").
+const I18N = {
+  fr: {
+    dateLocale: "fr-FR",
+    themeOn: "Activer le mode sombre",
+    themeOff: "Désactiver le mode sombre",
+    menuOpen: "Ouvrir le menu",
+    menuClose: "Fermer le menu",
+    copy: "Copier",
+    copied: "Copié !",
+    copyFailed: "Copie impossible",
+    copyLabelDone: "Commandes copiées",
+    copyLabelFailed: "Copie impossible",
+    copyLabel: "Copier les commandes",
+    copyStatusDone: "Commandes copiées dans le presse-papiers.",
+    copyStatusFailed:
+      "La copie automatique a échoué. Sélectionnez les commandes à la main.",
+    channelLatest: (name, tag, date) =>
+      `Canal ${name} : ${tag}` + (date ? ` — ${date}` : ""),
+    viewRelease: "Voir la release",
+    noRelease: (name) => `Aucune version ${name} publiée pour l'instant.`,
+    viewReleasesGithub: "Voir les releases sur GitHub",
+    releasesWillAppear:
+      "Les versions publiées sur GitHub apparaîtront ici.",
+    loadingReleases: "Chargement des versions…",
+    loadReleasesFailed: "Impossible de charger les versions publiées.",
+    loadHistoryFailed:
+      "Impossible de charger l'historique. Consultez la page Releases du dépôt sur GitHub.",
+    openReleasesGithub: "Ouvrir les releases sur GitHub",
+    releasesTitle: "Télécharger Sisyphus | Minuteur Pomodoro open source",
+    releasesDescription:
+      "Téléchargez Sisyphus pour Windows (amd64) ou Linux (AppImage) : minuteur Pomodoro et chronomètre gratuit et open source.",
+  },
+  en: {
+    dateLocale: "en-US",
+    themeOn: "Enable dark mode",
+    themeOff: "Disable dark mode",
+    menuOpen: "Open menu",
+    menuClose: "Close menu",
+    copy: "Copy",
+    copied: "Copied!",
+    copyFailed: "Copy failed",
+    copyLabelDone: "Commands copied",
+    copyLabelFailed: "Copy failed",
+    copyLabel: "Copy commands",
+    copyStatusDone: "Commands copied to the clipboard.",
+    copyStatusFailed:
+      "Automatic copy failed. Please select the commands manually.",
+    channelLatest: (name, tag, date) =>
+      `Channel ${name}: ${tag}` + (date ? ` — ${date}` : ""),
+    viewRelease: "View release",
+    noRelease: (name) => `No ${name} release published yet.`,
+    viewReleasesGithub: "View releases on GitHub",
+    releasesWillAppear: "Releases published on GitHub will appear here.",
+    loadingReleases: "Loading releases…",
+    loadReleasesFailed: "Could not load published releases.",
+    loadHistoryFailed:
+      "Could not load release history. Check the repository's Releases page on GitHub.",
+    openReleasesGithub: "Open releases on GitHub",
+    releasesTitle: "Download Sisyphus | Open source Pomodoro timer",
+    releasesDescription:
+      "Download Sisyphus for Windows (amd64) or Linux (AppImage): a free and open source Pomodoro timer and stopwatch.",
+  },
+};
+const LANG = (document.documentElement.lang || "fr").slice(0, 2).toLowerCase();
+const T = I18N[LANG] || I18N.fr;
+
 // Thème clair / sombre : mémorisé, sinon suit la préférence système.
 const THEME_KEY = "sisyphus-theme";
 const themeToggle = $("theme-toggle");
@@ -27,9 +94,7 @@ function applyTheme(theme, persist = false) {
   if (themeMeta) themeMeta.content = dark ? "#14110f" : "#f3f1ee";
   if (themeToggle) {
     themeToggle.setAttribute("aria-pressed", String(dark));
-    themeToggle.title = dark
-      ? "Désactiver le mode sombre"
-      : "Activer le mode sombre";
+    themeToggle.title = dark ? T.themeOff : T.themeOn;
   }
   if (persist) {
     try {
@@ -65,7 +130,7 @@ function setMenu(open) {
   if (!header || !menuToggle) return;
   header.classList.toggle("menu-open", open);
   menuToggle.setAttribute("aria-expanded", String(open));
-  const label = open ? "Fermer le menu" : "Ouvrir le menu";
+  const label = open ? T.menuClose : T.menuOpen;
   menuToggle.setAttribute("aria-label", label);
   menuToggle.title = label;
 }
@@ -90,7 +155,7 @@ if (header && menuToggle && siteLinks) {
       setMenu(false);
     }
   });
-  const mobileQuery = matchMedia("(max-width: 880px)");
+  const mobileQuery = matchMedia("(max-width: 960px)");
   mobileQuery.addEventListener?.("change", (event) => {
     if (!event.matches) setMenu(false);
   });
@@ -126,17 +191,15 @@ if (copyBtn) {
       area.remove();
     }
     clearTimeout(copyReset);
-    copyLabel.textContent = ok ? "Copié !" : "Copie impossible";
-    copyBtn.setAttribute("aria-label", ok ? "Commandes copiées" : "Copie impossible");
+    copyLabel.textContent = ok ? T.copied : T.copyFailed;
+    copyBtn.setAttribute("aria-label", ok ? T.copyLabelDone : T.copyLabelFailed);
     copyBtn.classList.toggle("done", ok);
     if (copyStatus) {
-      copyStatus.textContent = ok
-        ? "Commandes copiées dans le presse-papiers."
-        : "La copie automatique a échoué. Sélectionnez les commandes à la main.";
+      copyStatus.textContent = ok ? T.copyStatusDone : T.copyStatusFailed;
     }
     copyReset = setTimeout(() => {
-      copyLabel.textContent = "Copier";
-      copyBtn.setAttribute("aria-label", "Copier les commandes");
+      copyLabel.textContent = T.copy;
+      copyBtn.setAttribute("aria-label", T.copyLabel);
       copyBtn.classList.remove("done");
       if (copyStatus) copyStatus.textContent = "";
     }, 2500);
@@ -180,7 +243,9 @@ const channelOf = (x) => {
     return "beta";
   return "stable";
 };
-const dateFormat = new Intl.DateTimeFormat("fr-FR", { dateStyle: "long" });
+const dateFormat = new Intl.DateTimeFormat(T.dateLocale, {
+  dateStyle: "long",
+});
 
 let releases = [];
 let channel = "stable";
@@ -207,18 +272,20 @@ function renderChannel() {
   const name = CHANNELS[channel];
   if (latest) {
     const date = latest.published_at || latest.created_at;
-    $("latest").textContent =
-      `Canal ${name} : ${latest.tag_name}` +
-      (date ? ` — ${dateFormat.format(new Date(date))}` : "");
+    $("latest").textContent = T.channelLatest(
+      name,
+      latest.tag_name,
+      date ? dateFormat.format(new Date(date)) : "",
+    );
     for (const id of downloadIds) {
       const a = (latest.assets || []).find((x) => kinds[id](x.name));
       const relUrl =
         latest.html_url || `${repoUrl}/releases/tag/${latest.tag_name}`;
       $(id).href = a ? a.browser_download_url : relUrl;
-      $(id).textContent = a ? labels[id] : "Voir la release";
+      $(id).textContent = a ? labels[id] : T.viewRelease;
     }
   } else {
-    $("latest").textContent = `Aucune version ${name} publiée pour l'instant.`;
+    $("latest").textContent = T.noRelease(name);
     for (const id of downloadIds) {
       $(id).href = repoUrl ? repoUrl + "/releases" : "#releases";
       $(id).textContent = labels[id];
@@ -254,14 +321,14 @@ function renderChannel() {
     const li = document.createElement("li");
     li.className = "empty";
     if (releases.length) {
-      li.append(`Aucune version ${name} publiée pour l'instant.`);
+      li.append(T.noRelease(name));
       const link = document.createElement("a");
       link.className = "empty-link";
       link.href = repoUrl ? repoUrl + "/releases" : "#releases";
-      link.textContent = "Voir les releases sur GitHub";
+      link.textContent = T.viewReleasesGithub;
       li.append(link);
     } else {
-      li.textContent = "Les versions publiées sur GitHub apparaîtront ici.";
+      li.textContent = T.releasesWillAppear;
     }
     $("log").replaceChildren(li);
   }
@@ -271,7 +338,7 @@ async function loadReleases() {
   if (!REPO) return;
   const logEl = $("log");
   logEl?.setAttribute("aria-busy", "true");
-  $("latest").textContent = "Chargement des versions…";
+  $("latest").textContent = T.loadingReleases;
   try {
     const r = await fetch(
       `https://api.github.com/repos/${slug}/releases?per_page=100`,
@@ -292,16 +359,14 @@ async function loadReleases() {
     renderChannels();
     renderChannel();
   } catch {
-    $("latest").textContent = "Impossible de charger les versions publiées.";
+    $("latest").textContent = T.loadReleasesFailed;
     const li = document.createElement("li");
     li.className = "empty";
-    li.append(
-      "Impossible de charger l'historique. Consultez la page Releases du dépôt sur GitHub.",
-    );
+    li.append(T.loadHistoryFailed);
     const link = document.createElement("a");
     link.className = "empty-link";
     link.href = REPO.replace(/\/$/, "") + "/releases";
-    link.textContent = "Ouvrir les releases sur GitHub";
+    link.textContent = T.openReleasesGithub;
     li.append(link);
     $("log").replaceChildren(li);
   } finally {
@@ -340,15 +405,23 @@ dialog.addEventListener("close", () => {
 
 loadReleases();
 
+// Le titre de la page d'accueil vient du HTML (une seule source de vérité).
+const homeTitle = document.title;
+const releasesTitle = T.releasesTitle;
+const metaDescription = document.querySelector('meta[name="description"]');
+const homeDescription = metaDescription?.content;
+const releasesDescription = T.releasesDescription;
+
 let isReleases = null;
 function route() {
   const rel = location.hash === "#releases";
   const changed = isReleases !== null && isReleases !== rel;
   $("home").hidden = rel;
   $("releases").hidden = !rel;
-  document.title = rel
-    ? "Télécharger Sisyphus | Minuteur Pomodoro open source"
-    : "Minuteur Pomodoro et chronomètre open source | Sisyphus";
+  document.title = rel ? releasesTitle : homeTitle;
+  if (metaDescription && homeDescription) {
+    metaDescription.content = rel ? releasesDescription : homeDescription;
+  }
   if (rel) scrollTo(0, 0);
   else if (location.hash.length > 1)
     $(location.hash.slice(1))?.scrollIntoView();
