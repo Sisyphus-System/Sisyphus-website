@@ -109,6 +109,79 @@
         "@context": "https://schema.org",
         "@graph": [
           {
+            "@type": "Organization",
+            "@id": "https://www.sisyphusapp.us.ci/#organization",
+            "name": "Sisyphus System",
+            "url": "https://www.sisyphusapp.us.ci/",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://www.sisyphusapp.us.ci/128x128.png",
+              "width": 128,
+              "height": 128
+            },
+            "sameAs": [
+              "https://github.com/Sisyphus-System",
+              "https://github.com/Sisyphus-System/Sisyphus"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://www.sisyphusapp.us.ci/#website",
+            "url": "https://www.sisyphusapp.us.ci/",
+            "name": "Sisyphus",
+            "alternateName": "Sisyphus Pomodoro",
+            "description": "Minuteur Pomodoro et chronomètre open source pour Windows et Linux.",
+            "inLanguage": "fr-FR",
+            "publisher": {
+              "@id": "https://www.sisyphusapp.us.ci/#organization"
+            }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://www.sisyphusapp.us.ci/#application",
+            "name": "Sisyphus",
+            "alternateName": "Sisyphus Pomodoro",
+            "url": "https://www.sisyphusapp.us.ci/",
+            "description": "Application open source de concentration : minuteur Pomodoro et chronomètre avec tours, pour Windows et Linux.",
+            "applicationCategory": "UtilitiesApplication",
+            "applicationSubCategory": "Productivity",
+            "operatingSystem": "Windows, Linux",
+            "inLanguage": "fr-FR",
+            "isAccessibleForFree": true,
+            "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+            "downloadUrl": "https://github.com/Sisyphus-System/Sisyphus/releases",
+            "installUrl": "https://github.com/Sisyphus-System/Sisyphus/releases",
+            "softwareHelp": "https://www.sisyphusapp.us.ci/guide/",
+            "image": "https://www.sisyphusapp.us.ci/og-image.png",
+            "sameAs": [
+              "https://github.com/Sisyphus-System/Sisyphus",
+              "https://github.com/Sisyphus-System"
+            ],
+            "author": {
+              "@id": "https://www.sisyphusapp.us.ci/#organization"
+            },
+            "publisher": {
+              "@id": "https://www.sisyphusapp.us.ci/#organization"
+            },
+            "featureList": [
+              "Minuteur Pomodoro : sessions de 25 minutes et pauses de 5 minutes",
+              "Pause longue après quatre sessions",
+              "Chronomètre avec tours",
+              "Open source sous licence GPL-3.0",
+              "Gratuit pour Windows et Linux"
+            ],
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "EUR",
+              "availability": "https://schema.org/InStock",
+              "url": "https://github.com/Sisyphus-System/Sisyphus/releases"
+            },
+            "isPartOf": {
+              "@id": "https://www.sisyphusapp.us.ci/#website"
+            }
+          },
+          {
             "@type": "WebPage",
             "@id": "https://www.sisyphusapp.us.ci/comparatif/#webpage",
             "url": "https://www.sisyphusapp.us.ci/comparatif/",
@@ -230,6 +303,7 @@
         <div class="links" id="site-links">
           <a href="../#fonctions">Fonctions</a
           ><a href="../#methode">Méthode</a
+          ><a href="../guide/">Guides</a
           ><a href="../#opensource">Open source</a
           ><a href="./" aria-current="page">Comparatif</a>
           <a
@@ -1512,6 +1586,8 @@
         <nav class="footer-links" aria-label="Liens de pied de page">
           <a href="../#fonctions">Fonctions</a>
           <a href="../#methode">Méthode</a>
+          <a href="../guide/">Guides</a>
+          <a href="../minuteur-pomodoro-en-ligne/">Minuteur en ligne</a>
           <a href="./" aria-current="page">Comparatif</a>
           <a href="../#faq">FAQ</a>
           <a href="../#releases">Releases</a>

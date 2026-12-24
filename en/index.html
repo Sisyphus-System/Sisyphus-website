@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Sisyphus: open source Pomodoro timer and stopwatch</title>
+    <title>Sisyphus: free open source Pomodoro timer and stopwatch</title>
     <meta
       name="description"
-      content="Sisyphus is a free, open source Pomodoro timer and stopwatch for Windows and Linux. 25-minute sessions, breaks and laps to help you stay focused."
+      content="Sisyphus is a free, open source Pomodoro timer and stopwatch for Windows and Linux, with no ads or account. 25-minute sessions, breaks and laps."
     />
     <meta name="author" content="Sisyphus System" />
     <link rel="canonical" href="https://www.sisyphusapp.us.ci/en/" />
@@ -66,7 +66,7 @@
     <meta property="og:url" content="https://www.sisyphusapp.us.ci/en/" />
     <meta
       property="og:title"
-      content="Sisyphus: open source Pomodoro timer and stopwatch"
+      content="Sisyphus: free open source Pomodoro timer and stopwatch"
     />
     <meta
       property="og:description"
@@ -86,7 +86,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
-      content="Sisyphus: open source Pomodoro timer and stopwatch"
+      content="Sisyphus: free open source Pomodoro timer and stopwatch"
     />
     <meta
       name="twitter:description"
@@ -109,14 +109,17 @@
             "@type": "Organization",
             "@id": "https://www.sisyphusapp.us.ci/#organization",
             "name": "Sisyphus System",
-            "url": "https://github.com/Sisyphus-System",
+            "url": "https://www.sisyphusapp.us.ci/",
             "logo": {
               "@type": "ImageObject",
               "url": "https://www.sisyphusapp.us.ci/128x128.png",
               "width": 128,
               "height": 128
             },
-            "sameAs": ["https://github.com/Sisyphus-System"]
+            "sameAs": [
+              "https://github.com/Sisyphus-System",
+              "https://github.com/Sisyphus-System/Sisyphus"
+            ]
           },
           {
             "@type": "WebSite",
@@ -134,9 +137,10 @@
             "@type": "WebPage",
             "@id": "https://www.sisyphusapp.us.ci/en/#webpage",
             "url": "https://www.sisyphusapp.us.ci/en/",
-            "name": "Sisyphus: open source Pomodoro timer and stopwatch",
-            "description": "Sisyphus is a free, open source Pomodoro timer and stopwatch for Windows and Linux. 25-minute sessions, breaks and laps to help you stay focused.",
+            "name": "Sisyphus: free open source Pomodoro timer and stopwatch",
+            "description": "Sisyphus is a free, open source Pomodoro timer and stopwatch for Windows and Linux, with no ads or account. 25-minute sessions, breaks and laps.",
             "inLanguage": "en-US",
+            "dateModified": "2026-12-24",
             "isPartOf": {
               "@id": "https://www.sisyphusapp.us.ci/en/#website"
             },
@@ -165,6 +169,7 @@
             "license": "https://www.gnu.org/licenses/gpl-3.0.html",
             "downloadUrl": "https://github.com/Sisyphus-System/Sisyphus/releases",
             "installUrl": "https://github.com/Sisyphus-System/Sisyphus/releases",
+            "softwareHelp": "https://www.sisyphusapp.us.ci/en/guide/",
             "image": "https://www.sisyphusapp.us.ci/og-image.png",
             "sameAs": [
               "https://github.com/Sisyphus-System/Sisyphus",
@@ -321,7 +326,7 @@
         >
         <div class="links" id="site-links">
           <a href="#features">Features</a><a href="#method">Method</a
-          ><a href="#open-source">Open source</a
+          ><a href="guide/">Guides</a><a href="#open-source">Open source</a
           ><a href="comparatif/">Compare</a><a href="#releases">Releases</a>
           <a class="lang-mobile" href="../" hreflang="fr" lang="fr"
             >Français</a
@@ -750,6 +755,23 @@
               <p>After 4 sessions, take a long break of 15 to 30 minutes.</p>
             </li>
           </ol>
+          <p class="compare-cta">
+            <a href="guide/pomodoro-technique/"
+              >Read the complete Pomodoro Technique guide
+              <span aria-hidden="true">→</span></a
+            >
+          </p>
+          <p class="compare-cta">
+            <a href="pomodoro-timer/"
+              >Try the online Pomodoro timer
+              <span aria-hidden="true">→</span></a
+            >
+            <span aria-hidden="true">&nbsp;·&nbsp;</span>
+            <a href="guide/pomodoro-for-students/"
+              >Study with Pomodoro (student guide)
+              <span aria-hidden="true">→</span></a
+            >
+          </p>
         </section>
 
         <section
@@ -991,7 +1013,7 @@ git checkout -b my-idea</code></pre>
         aria-labelledby="releases-title"
       >
         <p class="kicker">Releases</p>
-        <h1 id="releases-title" tabindex="-1">Download Sisyphus</h1>
+        <h2 id="releases-title" tabindex="-1">Download Sisyphus</h2>
         <p class="sub" id="latest" aria-live="polite">
           Choose the version that fits your computer.
         </p>
@@ -1145,6 +1167,8 @@ git checkout -b my-idea</code></pre>
         <nav class="footer-links" aria-label="Footer links">
           <a href="#features">Features</a>
           <a href="#method">Method</a>
+          <a href="guide/">Guides</a>
+          <a href="pomodoro-timer/">Online timer</a>
           <a href="comparatif/">Compare</a>
           <a href="#faq">FAQ</a>
           <a href="#releases">Releases</a>

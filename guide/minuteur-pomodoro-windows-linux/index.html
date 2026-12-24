@@ -1,0 +1,924 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Minuteur Pomodoro gratuit pour Windows et Linux | Sisyphus</title>
+    <meta
+      name="description"
+      content="Téléchargez Sisyphus, minuteur Pomodoro et chronomètre gratuit et open source pour Windows et Linux. Guide d'installation, canaux et premiers pas."
+    />
+    <meta name="author" content="Sisyphus System" />
+    <link
+      rel="canonical"
+      href="https://www.sisyphusapp.us.ci/guide/minuteur-pomodoro-windows-linux/"
+    />
+    <link
+      rel="alternate"
+      hreflang="fr"
+      href="https://www.sisyphusapp.us.ci/guide/minuteur-pomodoro-windows-linux/"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://www.sisyphusapp.us.ci/en/guide/pomodoro-timer-windows-linux/"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://www.sisyphusapp.us.ci/guide/minuteur-pomodoro-windows-linux/"
+    />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="application-name" content="Sisyphus" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f3f1ee" />
+    <script>
+      // Applique le thème avant le premier rendu pour éviter tout flash clair/sombre.
+      (() => {
+        let theme = "light";
+        try {
+          const saved = localStorage.getItem("sisyphus-theme");
+          if (saved === "light" || saved === "dark") theme = saved;
+          else if (matchMedia("(prefers-color-scheme: dark)").matches)
+            theme = "dark";
+        } catch {}
+        document.documentElement.dataset.theme = theme;
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.content = theme === "dark" ? "#14110f" : "#f3f1ee";
+      })();
+    </script>
+    <link rel="icon" href="../../favicon.ico" sizes="any" />
+    <link
+      rel="icon"
+      href="../../favicon-48x48.png"
+      type="image/png"
+      sizes="48x48"
+    />
+    <link
+      rel="icon"
+      href="../../favicon-96x96.png"
+      type="image/png"
+      sizes="96x96"
+    />
+    <link rel="apple-touch-icon" href="../../128x128.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Sisyphus" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta
+      property="og:url"
+      content="https://www.sisyphusapp.us.ci/guide/minuteur-pomodoro-windows-linux/"
+    />
+    <meta
+      property="og:title"
+      content="Minuteur Pomodoro gratuit pour Windows et Linux | Sisyphus"
+    />
+    <meta
+      property="og:description"
+      content="Téléchargez Sisyphus, minuteur Pomodoro et chronomètre gratuit et open source pour Windows et Linux. Guide d'installation, canaux et premiers pas."
+    />
+    <meta
+      property="og:image"
+      content="https://www.sisyphusapp.us.ci/og-image.png"
+    />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Sisyphus — minuteur Pomodoro et chronomètre open source pour Windows et Linux."
+    />
+    <meta property="article:published_time" content="2026-12-24" />
+    <meta property="article:modified_time" content="2026-12-24" />
+    <meta property="article:section" content="Guides" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Minuteur Pomodoro gratuit pour Windows et Linux | Sisyphus"
+    />
+    <meta
+      name="twitter:description"
+      content="Téléchargez Sisyphus, minuteur Pomodoro et chronomètre gratuit et open source pour Windows et Linux. Guide d'installation, canaux et premiers pas."
+    />
+    <meta
+      name="twitter:image"
+      content="https://www.sisyphusapp.us.ci/og-image.png"
+    />
+    <meta
+      name="twitter:image:alt"
+      content="Sisyphus — minuteur Pomodoro et chronomètre open source pour Windows et Linux."
+    />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://www.sisyphusapp.us.ci/#organization",
+            "name": "Sisyphus System",
+            "url": "https://www.sisyphusapp.us.ci/",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://www.sisyphusapp.us.ci/128x128.png",
+              "width": 128,
+              "height": 128
+            },
+            "sameAs": [
+              "https://github.com/Sisyphus-System",
+              "https://github.com/Sisyphus-System/Sisyphus"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://www.sisyphusapp.us.ci/#website",
+            "url": "https://www.sisyphusapp.us.ci/",
+            "name": "Sisyphus",
+            "alternateName": "Sisyphus Pomodoro",
+            "inLanguage": "fr-FR"
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://www.sisyphusapp.us.ci/#application",
+            "name": "Sisyphus",
+            "alternateName": "Sisyphus Pomodoro",
+            "url": "https://www.sisyphusapp.us.ci/",
+            "description": "Application open source de concentration : minuteur Pomodoro et chronomètre avec tours, pour Windows et Linux.",
+            "applicationCategory": "UtilitiesApplication",
+            "applicationSubCategory": "Productivity",
+            "operatingSystem": "Windows, Linux",
+            "inLanguage": "fr-FR",
+            "isAccessibleForFree": true,
+            "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+            "downloadUrl": "https://github.com/Sisyphus-System/Sisyphus/releases",
+            "softwareHelp": "https://www.sisyphusapp.us.ci/guide/",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "EUR",
+              "availability": "https://schema.org/InStock",
+              "url": "https://github.com/Sisyphus-System/Sisyphus/releases"
+            },
+            "author": { "@id": "https://www.sisyphusapp.us.ci/#organization" }
+          },
+          {
+            "@type": "WebPage",
+            "@id": "https://www.sisyphusapp.us.ci/guide/minuteur-pomodoro-windows-linux/#webpage",
+            "url": "https://www.sisyphusapp.us.ci/guide/minuteur-pomodoro-windows-linux/",
+            "name": "Minuteur Pomodoro gratuit pour Windows et Linux",
+            "description": "Téléchargez Sisyphus, minuteur Pomodoro et chronomètre gratuit et open source pour Windows et Linux. Guide d'installation, canaux et premiers pas.",
+            "inLanguage": "fr-FR",
+            "datePublished": "2026-12-24",
+            "dateModified": "2026-12-24",
+            "isPartOf": { "@id": "https://www.sisyphusapp.us.ci/#website" },
+            "about": { "@id": "https://www.sisyphusapp.us.ci/#application" },
+            "breadcrumb": {
+              "@id": "https://www.sisyphusapp.us.ci/guide/minuteur-pomodoro-windows-linux/#breadcrumb"
+            },
+            "primaryImageOfPage": {
+              "@type": "ImageObject",
+              "url": "https://www.sisyphusapp.us.ci/og-image.png",
+              "width": 1200,
+              "height": 630
+            },
+            "mainEntity": {
+              "@id": "https://www.sisyphusapp.us.ci/guide/minuteur-pomodoro-windows-linux/#article"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://www.sisyphusapp.us.ci/guide/minuteur-pomodoro-windows-linux/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Accueil",
+                "item": "https://www.sisyphusapp.us.ci/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Guides",
+                "item": "https://www.sisyphusapp.us.ci/guide/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Minuteur Pomodoro pour Windows et Linux",
+                "item": "https://www.sisyphusapp.us.ci/guide/minuteur-pomodoro-windows-linux/"
+              }
+            ]
+          },
+          {
+            "@type": "Article",
+            "@id": "https://www.sisyphusapp.us.ci/guide/minuteur-pomodoro-windows-linux/#article",
+            "headline": "Minuteur Pomodoro gratuit pour Windows et Linux",
+            "description": "Téléchargez Sisyphus, minuteur Pomodoro et chronomètre gratuit et open source pour Windows et Linux. Guide d'installation, canaux et premiers pas.",
+            "inLanguage": "fr-FR",
+            "datePublished": "2026-12-24",
+            "dateModified": "2026-12-24",
+            "author": { "@id": "https://www.sisyphusapp.us.ci/#organization" },
+            "publisher": { "@id": "https://www.sisyphusapp.us.ci/#organization" },
+            "mainEntityOfPage": {
+              "@id": "https://www.sisyphusapp.us.ci/guide/minuteur-pomodoro-windows-linux/#webpage"
+            },
+            "image": {
+              "@type": "ImageObject",
+              "url": "https://www.sisyphusapp.us.ci/og-image.png",
+              "width": 1200,
+              "height": 630
+            },
+            "about": { "@id": "https://www.sisyphusapp.us.ci/#application" },
+            "articleSection": "Guides",
+            "keywords": [
+              "minuteur Pomodoro gratuit",
+              "minuteur Pomodoro Windows",
+              "minuteur Pomodoro Linux",
+              "application Pomodoro open source",
+              "chronomètre"
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://www.sisyphusapp.us.ci/guide/minuteur-pomodoro-windows-linux/#faq",
+            "inLanguage": "fr-FR",
+            "isPartOf": {
+              "@id": "https://www.sisyphusapp.us.ci/guide/minuteur-pomodoro-windows-linux/#webpage"
+            },
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Sisyphus est-il vraiment gratuit ?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Oui. Sisyphus est gratuit et open source sous licence GPL-3.0, sans abonnement, sans version Premium et sans publicité."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Sur quels systèmes Sisyphus fonctionne-t-il ?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Sisyphus est disponible pour Windows (amd64) et Linux (AppImage amd64). Il n'existe pas de version mobile ou web à ce jour."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Faut-il créer un compte pour utiliser Sisyphus ?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Non. Aucun compte n'est nécessaire et vos données, comme les sessions et les préférences, sont stockées localement sur votre appareil."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Où télécharger la dernière version ?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Depuis la page Releases du dépôt GitHub. La page Releases de ce site sélectionne automatiquement le canal le plus stable disponible : Stable, Beta ou Nightly."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Comment contribuer au projet ?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Le code est public sur GitHub sous licence GPL-3.0. Vous pouvez ouvrir une issue, proposer une idée, signaler un bug ou soumettre une pull request ; les contributions au code, au design et aux traductions sont bienvenues."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+
+    <meta
+      name="claude:search"
+      content="Guide d'installation en français de Sisyphus : minuteur Pomodoro et chronomètre gratuit et open source (GPL-3.0) pour Windows amd64 et Linux AppImage amd64. Explique les canaux Stable, Beta et Nightly, sans compte ni publicité."
+    />
+    <!-- Polices auto-hébergées (conformité RGPD) : précharge la police du titre. -->
+    <link
+      rel="preload"
+      href="../../fonts/figtree-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
+    <link rel="stylesheet" href="../../style.css" />
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#contenu">Aller au contenu</a>
+    <header class="site-header">
+      <nav class="w" aria-label="Navigation principale">
+        <a class="logo" href="../../"
+          ><img
+            src="../../128x128.png"
+            width="38"
+            height="38"
+            alt=""
+          />Sisyphus</a
+        >
+        <div class="links" id="site-links">
+          <a href="../../#fonctions">Fonctions</a
+          ><a href="../../#methode">Méthode</a
+          ><a href="../">Guides</a
+          ><a href="../../#opensource">Open source</a
+          ><a href="../../comparatif/">Comparatif</a
+          ><a href="../../#releases">Releases</a>
+          <a
+            class="lang-mobile"
+            href="../../en/guide/pomodoro-timer-windows-linux/"
+            hreflang="en"
+            lang="en"
+            >English</a
+          >
+          <a class="btn o menu-cta" href="../../#releases">
+            <svg
+              viewBox="0 0 24 24"
+              width="16"
+              height="16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16" />
+            </svg>
+            Télécharger Sisyphus
+          </a>
+        </div>
+        <div class="nav-actions">
+          <button
+            class="icon-btn theme-toggle"
+            id="theme-toggle"
+            type="button"
+            aria-label="Mode sombre"
+            aria-pressed="false"
+            title="Activer le mode sombre"
+          >
+            <svg
+              class="icon-moon"
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path
+                d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"
+              />
+            </svg>
+            <svg
+              class="icon-sun"
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
+              />
+            </svg>
+          </button>
+          <a
+            class="lang-switch"
+            href="../../en/guide/pomodoro-timer-windows-linux/"
+            hreflang="en"
+            lang="en"
+            aria-label="Passer à la version anglaise"
+            title="Version anglaise"
+            >EN</a
+          >
+          <a class="btn o nav-download" href="../../#releases">
+            <svg
+              viewBox="0 0 24 24"
+              width="16"
+              height="16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16" />
+            </svg>
+            Télécharger
+          </a>
+          <button
+            class="icon-btn menu-toggle"
+            id="menu-toggle"
+            type="button"
+            aria-label="Ouvrir le menu"
+            aria-expanded="false"
+            aria-controls="site-links"
+            title="Ouvrir le menu"
+          >
+            <svg
+              class="icon-menu"
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+            <svg
+              class="icon-close"
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main id="contenu" tabindex="-1">
+      <header class="guide-hero">
+        <div class="w">
+          <nav class="crumbs" aria-label="Fil d'Ariane">
+            <ol>
+              <li><a href="../../">Accueil</a></li>
+              <li><a href="../">Guides</a></li>
+              <li aria-current="page">Minuteur pour Windows et Linux</li>
+            </ol>
+          </nav>
+          <p class="guide-eyebrow">Guide d'installation</p>
+          <h1>Minuteur Pomodoro gratuit pour Windows et Linux</h1>
+          <p class="guide-lead">
+            Sisyphus réunit un minuteur Pomodoro et un chronomètre dans une
+            application de bureau libre, sans compte ni publicité. Voici
+            comment l'installer et l'utiliser en quelques minutes.
+          </p>
+          <p class="guide-meta">
+            <span
+              >Mis à jour le
+              <time datetime="2026-12-24">24 décembre 2026</time></span
+            >
+            <span class="sep" aria-hidden="true">·</span>
+            <span>Lecture 5 min</span>
+            <span class="sep" aria-hidden="true">·</span>
+            <span>Guide Sisyphus</span>
+          </p>
+        </div>
+      </header>
+
+      <article class="w guide-article">
+        <nav class="toc" aria-labelledby="toc-title">
+          <p class="toc-title" id="toc-title">Sommaire</p>
+          <ol>
+            <li>
+              <a href="#pourquoi-bureau"
+                >Pourquoi un minuteur Pomodoro de bureau ?</a
+              >
+            </li>
+            <li><a href="#en-bref">Sisyphus en bref</a></li>
+            <li><a href="#windows">Installer Sisyphus sur Windows</a></li>
+            <li><a href="#linux">Installer Sisyphus sur Linux</a></li>
+            <li>
+              <a href="#canaux"
+                >Comprendre les canaux Stable, Beta et Nightly</a
+              >
+            </li>
+            <li><a href="#premiers-pas">Votre première session</a></li>
+            <li><a href="#contribuer">Contribuer au projet</a></li>
+            <li><a href="#faq">Questions fréquentes</a></li>
+          </ol>
+        </nav>
+
+        <div class="prose">
+          <section id="pourquoi-bureau">
+            <h2>Pourquoi un minuteur Pomodoro de bureau ?</h2>
+            <p>
+              Les minuteurs en ligne et les applications mobiles dépannent,
+              mais ils vivent dans un onglet ou sur un écran séparé. Une
+              application de bureau reste à portée de main, se lance comme
+              n'importe quel logiciel et ne vous oblige pas à garder un
+              navigateur ouvert — souvent chargé d'onglets qui distraient.
+            </p>
+            <p>
+              <strong>Sisyphus</strong> a été conçu pour cette simplicité
+              quotidienne&nbsp;: un minuteur Pomodoro pour rythmer le travail,
+              un chronomètre pour mesurer le temps réellement passé. Le tout
+              gratuitement, sans compte à créer, sans publicité et sans
+              connexion obligatoire&nbsp;: vos sessions et vos préférences
+              restent stockées localement sur votre ordinateur.
+            </p>
+          </section>
+
+          <section id="en-bref">
+            <h2>Sisyphus en bref</h2>
+            <table class="fact-table">
+              <caption class="sr-only">
+                Caractéristiques principales de Sisyphus
+              </caption>
+              <tbody>
+                <tr>
+                  <th scope="row">Prix</th>
+                  <td>Gratuit, sans abonnement ni publicité</td>
+                </tr>
+                <tr>
+                  <th scope="row">Licence</th>
+                  <td>GPL-3.0, code source public sur GitHub</td>
+                </tr>
+                <tr>
+                  <th scope="row">Plateformes</th>
+                  <td>
+                    Windows (amd64) et Linux (AppImage amd64)
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Minuteur Pomodoro</th>
+                  <td>
+                    Sessions de 25 minutes, pauses de 5 minutes et pause longue
+                    après quatre sessions
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Chronomètre</th>
+                  <td>Mesure sans limite de durée, avec tours</td>
+                </tr>
+                <tr>
+                  <th scope="row">Compte</th>
+                  <td>Aucun&nbsp;; données stockées localement</td>
+                </tr>
+                <tr>
+                  <th scope="row">Canaux</th>
+                  <td>Stable, Beta et Nightly</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section id="windows">
+            <h2>Installer Sisyphus sur Windows (amd64)</h2>
+            <p>
+              L'application fonctionne sur la plupart des PC Windows équipés
+              d'un processeur Intel ou AMD en 64 bits (amd64). L'installation
+              tient en quatre étapes&nbsp;:
+            </p>
+            <ol>
+              <li>
+                Ouvrez la
+                <a
+                  href="https://github.com/Sisyphus-System/Sisyphus/releases"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >page Releases du dépôt GitHub<span
+                    aria-hidden="true"
+                    >&nbsp;↗</span
+                  ></a
+                >
+                et choisissez le canal <strong>Stable</strong>.
+              </li>
+              <li>
+                Téléchargez l'installeur Windows (amd64) de la dernière
+                version.
+              </li>
+              <li>Lancez le fichier téléchargé et suivez l'installation.</li>
+              <li>
+                Ouvrez Sisyphus depuis le menu Démarrer&nbsp;: le minuteur est
+                prêt.
+              </li>
+            </ol>
+            <aside class="callout">
+              <strong>Astuce&nbsp;:</strong> la page
+              <a href="../../#releases">Releases de ce site</a> lit
+              automatiquement les versions publiées sur GitHub et associe le
+              bon fichier à chaque bouton de téléchargement.
+            </aside>
+          </section>
+
+          <section id="linux">
+            <h2>Installer Sisyphus sur Linux (AppImage amd64)</h2>
+            <p>
+              Sur Linux, Sisyphus est distribué sous forme d'<strong
+                >AppImage</strong
+              >
+              pour processeurs 64 bits (amd64). Aucune installation classique
+              n'est nécessaire&nbsp;: il suffit de rendre le fichier exécutable
+              et de le lancer.
+            </p>
+            <ol>
+              <li>
+                Téléchargez l'AppImage amd64 depuis la
+                <a
+                  href="https://github.com/Sisyphus-System/Sisyphus/releases"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >page Releases<span aria-hidden="true">&nbsp;↗</span></a
+                >.
+              </li>
+              <li>
+                Rendez le fichier exécutable&nbsp;: clic droit &gt;
+                Propriétés &gt; Permissions, ou dans un terminal&nbsp;:
+                <pre class="guide-code"><code>chmod +x nom-du-fichier.AppImage</code></pre>
+              </li>
+              <li>
+                Lancez-le par double-clic, ou depuis un terminal&nbsp;:
+                <pre class="guide-code"><code>./nom-du-fichier.AppImage</code></pre>
+              </li>
+            </ol>
+            <p>
+              Remplacez <code>nom-du-fichier.AppImage</code> par le nom réel
+              du fichier que vous avez téléchargé.
+            </p>
+          </section>
+
+          <section id="canaux">
+            <h2>Comprendre les canaux Stable, Beta et Nightly</h2>
+            <p>
+              Sisyphus propose trois niveaux de publication, selon votre
+              tolérance au changement&nbsp;:
+            </p>
+            <ul>
+              <li>
+                <strong>Stable</strong>&nbsp;: les versions validées, à
+                privilégier pour un usage quotidien.
+              </li>
+              <li>
+                <strong>Beta</strong>&nbsp;: des préversions qui permettent de
+                découvrir les prochaines nouveautés avant tout le monde.
+              </li>
+              <li>
+                <strong>Nightly</strong>&nbsp;: les builds de développement,
+                les plus récents mais aussi les plus susceptibles de changer.
+              </li>
+            </ul>
+            <p>
+              Sur la page Releases de ce site, le canal le plus stable
+              disponible est sélectionné automatiquement. Vous pouvez ensuite
+              basculer d'un canal à l'autre pour télécharger la version qui
+              vous convient.
+            </p>
+          </section>
+
+          <section id="premiers-pas">
+            <h2>Votre première session avec Sisyphus</h2>
+            <p>
+              Au premier lancement, choisissez le
+              <strong>minuteur Pomodoro</strong>&nbsp;: définissez une tâche,
+              puis laissez-vous guider par le rocher. Après 25 minutes de
+              concentration, accordez-vous 5 minutes de pause, et une pause
+              longue après quatre sessions.
+            </p>
+            <p>
+              Pour les tâches sans limite de durée — une séance de travail
+              libre, une activité manuelle, une longue plage de code — passez
+              au <strong>chronomètre</strong> et enregistrez des tours pour
+              marquer les étapes. Pour approfondir la méthode elle-même,
+              consultez notre
+              <a href="../methode-pomodoro/"
+                >guide complet de la méthode Pomodoro</a
+              >.
+            </p>
+            <div class="cta">
+              <a class="btn o" href="../../#releases">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="18"
+                  height="18"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16" />
+                </svg>
+                Télécharger Sisyphus
+              </a>
+              <a class="btn g" href="../../comparatif/">
+                Voir le comparatif
+              </a>
+            </div>
+          </section>
+
+          <section id="contribuer">
+            <h2>Contribuer au projet</h2>
+            <p>
+              Sisyphus est un logiciel libre publié sous licence
+              <strong>GPL-3.0</strong>&nbsp;: le code source est public sur
+              GitHub. Vous pouvez ouvrir une issue pour signaler un bug,
+              proposer une idée ou soumettre une pull request. Les
+              contributions au code, au design et aux traductions, comme les
+              simples retours d'utilisation, sont les bienvenues.
+            </p>
+            <p>
+              <a
+                href="https://github.com/Sisyphus-System/Sisyphus"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Voir le dépôt GitHub de Sisyphus<span aria-hidden="true"
+                  >&nbsp;↗</span
+                ></a
+              >
+            </p>
+          </section>
+
+          <section id="faq">
+            <h2>Questions fréquentes</h2>
+            <div class="faq">
+              <details class="faq-item">
+                <summary>
+                  <h3>Sisyphus est-il vraiment gratuit ?</h3>
+                  <span class="faq-icon" aria-hidden="true"></span>
+                </summary>
+                <p>
+                  Oui. Sisyphus est gratuit et open source sous licence
+                  GPL-3.0, sans abonnement, sans version Premium et sans
+                  publicité.
+                </p>
+              </details>
+              <details class="faq-item">
+                <summary>
+                  <h3>Sur quels systèmes Sisyphus fonctionne-t-il ?</h3>
+                  <span class="faq-icon" aria-hidden="true"></span>
+                </summary>
+                <p>
+                  Sisyphus est disponible pour Windows (amd64) et Linux
+                  (AppImage amd64). Il n'existe pas de version mobile ou web à
+                  ce jour.
+                </p>
+              </details>
+              <details class="faq-item">
+                <summary>
+                  <h3>Faut-il créer un compte pour utiliser Sisyphus ?</h3>
+                  <span class="faq-icon" aria-hidden="true"></span>
+                </summary>
+                <p>
+                  Non. Aucun compte n'est nécessaire et vos données, comme les
+                  sessions et les préférences, sont stockées localement sur
+                  votre appareil.
+                </p>
+              </details>
+              <details class="faq-item">
+                <summary>
+                  <h3>Où télécharger la dernière version ?</h3>
+                  <span class="faq-icon" aria-hidden="true"></span>
+                </summary>
+                <p>
+                  Depuis la page Releases du dépôt GitHub. La page Releases de
+                  ce site sélectionne automatiquement le canal le plus stable
+                  disponible&nbsp;: Stable, Beta ou Nightly.
+                </p>
+              </details>
+              <details class="faq-item">
+                <summary>
+                  <h3>Comment contribuer au projet ?</h3>
+                  <span class="faq-icon" aria-hidden="true"></span>
+                </summary>
+                <p>
+                  Le code est public sur GitHub sous licence GPL-3.0. Vous
+                  pouvez ouvrir une issue, proposer une idée, signaler un bug
+                  ou soumettre une pull request&nbsp;; les contributions au
+                  code, au design et aux traductions sont bienvenues.
+                </p>
+              </details>
+            </div>
+          </section>
+        </div>
+
+        <aside class="related" aria-labelledby="related-title">
+          <h2 id="related-title">À lire aussi</h2>
+          <ul>
+            <li>
+              <a href="../methode-pomodoro/"
+                >Méthode Pomodoro&nbsp;: le guide complet (25/5)
+                <span aria-hidden="true">→</span></a
+              >
+            </li>
+            <li>
+              <a href="../../minuteur-pomodoro-en-ligne/"
+                >Minuteur Pomodoro en ligne gratuit, sans compte ni publicité
+                <span aria-hidden="true">→</span></a
+              >
+            </li>
+            <li>
+              <a href="../pomodoro-etudiant/"
+                >Pomodoro pour étudiants&nbsp;: réviser sans s'épuiser
+                <span aria-hidden="true">→</span></a
+              >
+            </li>
+            <li>
+              <a href="../../comparatif/"
+                >Comparatif&nbsp;: Sisyphus face à Forest, Focus To-Do,
+                Pomofocus et Super Productivity
+                <span aria-hidden="true">→</span></a
+              >
+            </li>
+          </ul>
+        </aside>
+      </article>
+
+      <section class="w block" id="telecharger" aria-labelledby="cta-title">
+        <div class="cta-band">
+          <div class="cta-copy">
+            <p class="kicker">Prêt à gravir la pente&nbsp;?</p>
+            <h2 id="cta-title">Lancez votre prochaine session.</h2>
+            <p>Gratuit, open source et disponible pour Windows et Linux.</p>
+          </div>
+          <a class="btn k" href="../../#releases">
+            <svg
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16" />
+            </svg>
+            Télécharger Sisyphus
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <figure class="w footer-quote">
+        <blockquote>
+          <p>Il faut imaginer Sisyphe heureux.</p>
+        </blockquote>
+        <figcaption>
+          Albert Camus, <cite>Le Mythe de Sisyphe</cite>
+        </figcaption>
+      </figure>
+      <div class="w footer-bar">
+        <div class="footer-brand">
+          <a class="logo" href="../../"
+            ><img
+              src="../../128x128.png"
+              width="30"
+              height="30"
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />Sisyphus</a
+          >
+          <p>Minuteur pomodoro et chronomètre open source.</p>
+        </div>
+        <nav class="footer-links" aria-label="Liens de pied de page">
+          <a href="../../#fonctions">Fonctions</a>
+          <a href="../../#methode">Méthode</a>
+          <a href="../" aria-current="page">Guides</a>
+          <a href="../../minuteur-pomodoro-en-ligne/">Minuteur en ligne</a>
+          <a href="../../comparatif/">Comparatif</a>
+          <a href="../../#faq">FAQ</a>
+          <a href="../../#releases">Releases</a>
+          <a
+            href="../../en/guide/pomodoro-timer-windows-linux/"
+            hreflang="en"
+            lang="en"
+            >English</a
+          >
+          <a
+            href="https://github.com/Sisyphus-System/Sisyphus"
+            target="_blank"
+            rel="noopener noreferrer"
+            >GitHub</a
+          >
+        </nav>
+      </div>
+      <div class="w footer-bottom">
+        <p>© 2026 Sisyphus · Licence GPL-3.0</p>
+        <p>Pour Windows et Linux</p>
+      </div>
+    </footer>
+
+    <script src="../script.js"></script>
+  </body>
+</html>

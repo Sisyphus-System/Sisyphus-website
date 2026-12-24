@@ -1,0 +1,37 @@
+# Sisyphus
+
+> Sisyphus is a free, open source Pomodoro timer and stopwatch for Windows (amd64) and Linux (amd64 AppImage), released under the GPL-3.0 license. No account, no ads, no subscription. A free online Pomodoro timer is also available in the browser.
+
+Sisyphus focuses on two tools: a Pomodoro timer (25-minute sessions, 5-minute breaks, a long break after four sessions) and a stopwatch with laps. The interface is available in French and English, with light and dark themes. Downloads and the source code are hosted on GitHub. The online timer runs without account and stores settings and statistics locally in the browser.
+
+## Pages
+
+- [Accueil (FR)](https://www.sisyphusapp.us.ci/): présentation, fonctions, méthode Pomodoro en 4 étapes, open source, FAQ et téléchargements Windows/Linux.
+- [Home (EN)](https://www.sisyphusapp.us.ci/en/): overview, features, 4-step Pomodoro method, open source, FAQ and Windows/Linux downloads.
+- [Minuteur Pomodoro en ligne (FR)](https://www.sisyphusapp.us.ci/minuteur-pomodoro-en-ligne/): minuteur Pomodoro gratuit dans le navigateur (25/5, pause longue après 4 sessions), tâche, réglages, sons, notifications optionnelles et statistiques locales, sans compte ni publicité.
+- [Free online Pomodoro timer (EN)](https://www.sisyphusapp.us.ci/en/pomodoro-timer/): free browser Pomodoro timer (25/5, long break after 4 sessions), task field, settings, sounds, optional notifications and local stats, no account and no ads.
+- [Comparatif (FR)](https://www.sisyphusapp.us.ci/comparatif/): comparaison de Sisyphus avec Forest, Focus To-Do, Pomofocus et Super Productivity.
+- [Comparison (EN)](https://www.sisyphusapp.us.ci/en/comparatif/): comparison of Sisyphus with Forest, Focus To-Do, Pomofocus and Super Productivity.
+- [Guides (FR)](https://www.sisyphusapp.us.ci/guide/): index des guides sur la méthode Pomodoro, l'installation du minuteur et les études.
+- [Guides (EN)](https://www.sisyphusapp.us.ci/en/guide/): index of guides on the Pomodoro Technique, timer setup and studying.
+- [Méthode Pomodoro : le guide complet (FR)](https://www.sisyphusapp.us.ci/guide/methode-pomodoro/): cycle 25/5, pauses, conseils et FAQ.
+- [Pomodoro Technique: the complete guide (EN)](https://www.sisyphusapp.us.ci/en/guide/pomodoro-technique/): 25/5 cycle, breaks, tips and FAQ.
+- [Minuteur Pomodoro gratuit sur Windows et Linux (FR)](https://www.sisyphusapp.us.ci/guide/minuteur-pomodoro-windows-linux/): installation pas à pas, canaux Stable/Beta/Nightly, dépannage.
+- [Free Pomodoro timer for Windows and Linux (EN)](https://www.sisyphusapp.us.ci/en/guide/pomodoro-timer-windows-linux/): step-by-step install, Stable/Beta/Nightly channels, troubleshooting.
+- [Pomodoro pour étudiants (FR)](https://www.sisyphusapp.us.ci/guide/pomodoro-etudiant/): réviser avec des sessions 25/5 : fiches, annales, mémoire, langues, pauses et attention.
+- [Pomodoro for students (EN)](https://www.sisyphusapp.us.ci/en/guide/pomodoro-for-students/): studying with 25/5 sessions: revision notes, past papers, essays, languages, breaks and attention.
+
+## Key facts
+
+- Sisyphus is free and open source under GPL-3.0; there is no account, no ads and no subscription.
+- The desktop app is available for Windows (amd64) and Linux (amd64 AppImage) from GitHub Releases.
+- The online Pomodoro timer runs in any modern browser; it needs no account, stores settings and statistics in localStorage, and uses no third-party trackers.
+- Default Pomodoro cycle: 25-minute focus session, 5-minute short break, and a long break after four sessions. Durations, long break interval, automatic breaks, sound, notifications and daily goal are adjustable in the online timer.
+- The interface is available in French and English, with light and dark themes.
+
+## Optional
+
+- [Code source et releases](https://github.com/Sisyphus-System/Sisyphus): dépôt GitHub officiel et téléchargements.
+- [Releases](https://github.com/Sisyphus-System/Sisyphus/releases): Windows amd64 et Linux AppImage amd64.
+- [Organisation GitHub](https://github.com/Sisyphus-System): organisation Sisyphus System.
+- [Sitemap](https://www.sisyphusapp.us.ci/sitemap.xml): sitemap XML avec les versions FR et EN.

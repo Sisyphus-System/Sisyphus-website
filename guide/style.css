@@ -1,0 +1,519 @@
+/* Guides — styles propres aux pages /guide/ et /en/guide/.
+   S'appuie sur les variables et composants de ../style.css (thème clair/sombre,
+   en-tête, boutons, FAQ, bandeau CTA, pied de page). */
+
+/* Fil d'Ariane (même langage visuel que le comparatif) */
+
+.links a[aria-current="page"] {
+  color: var(--ink);
+}
+.links a[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+.crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font: 500 12px/1.4 var(--m);
+  letter-spacing: 0.03em;
+  color: var(--muted);
+}
+.crumbs a {
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.16s ease-out;
+}
+.crumbs a:hover {
+  color: var(--od);
+}
+.crumbs li + li::before {
+  content: "/";
+  margin: 0 8px;
+  color: var(--line-hover);
+}
+.crumbs li[aria-current="page"] {
+  color: var(--soft);
+  font-weight: 600;
+}
+
+/* Hero des guides */
+
+.guide-hero {
+  position: relative;
+  padding: 48px 0 0;
+  overflow: clip;
+}
+.guide-hero::before {
+  content: "";
+  position: absolute;
+  top: -260px;
+  right: -160px;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--o-soft) 0%, transparent 68%);
+  opacity: 0.8;
+  pointer-events: none;
+}
+.guide-hero .w {
+  position: relative;
+  z-index: 1;
+  max-width: 980px;
+}
+.guide-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 22px 0 18px;
+  padding: 7px 15px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  box-shadow: var(--shadow-sm);
+  font: 600 12.5px/1.2 var(--m);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--od);
+}
+.guide-eyebrow::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--o);
+}
+.guide-hero h1 {
+  margin-bottom: 18px;
+  font-size: clamp(36px, 5.2vw, 58px);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+.guide-lead {
+  max-width: 64ch;
+  color: var(--soft);
+  font-size: clamp(17px, 1.9vw, 20px);
+  line-height: 1.6;
+}
+.guide-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  color: var(--muted);
+  font: 500 13px/1.5 var(--m);
+  letter-spacing: 0.02em;
+}
+.guide-meta .sep {
+  color: var(--line-hover);
+}
+
+/* Article */
+
+.guide-article {
+  padding-top: 40px;
+}
+.guide-article .w {
+  max-width: 800px;
+}
+
+.toc {
+  margin: 0 0 40px;
+  padding: 22px 26px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+.toc-title {
+  margin: 0 0 10px;
+  font: 700 12px/1.2 var(--m);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--od);
+}
+.toc ol {
+  margin: 0;
+  padding-left: 1.25em;
+  display: grid;
+  gap: 7px;
+  font-size: 15.5px;
+  line-height: 1.5;
+}
+.toc li::marker {
+  color: var(--od);
+  font-weight: 700;
+  font-family: var(--m);
+  font-size: 0.9em;
+}
+.toc a {
+  color: var(--soft);
+  text-decoration: none;
+  transition: color 0.16s ease-out;
+}
+.toc a:hover {
+  color: var(--od);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.prose {
+  color: var(--ink);
+  font-size: 17.5px;
+  line-height: 1.72;
+}
+.prose > * + * {
+  margin-top: 1.1em;
+}
+.prose section + section {
+  margin-top: 56px;
+}
+.prose h2 {
+  margin: 0 0 0.55em;
+  font-size: clamp(27px, 3.3vw, 35px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+.prose h3 {
+  margin: 1.7em 0 0.4em;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.prose p,
+.prose li {
+  color: var(--soft);
+}
+.prose strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+.prose a:not(.btn) {
+  color: var(--od);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  transition: color 0.16s ease-out;
+}
+.prose a:not(.btn):hover {
+  color: var(--od-strong);
+}
+.prose ul,
+.prose ol {
+  display: grid;
+  gap: 0.45em;
+  padding-left: 1.35em;
+}
+.prose li::marker {
+  color: var(--od);
+  font-weight: 700;
+}
+.prose blockquote {
+  margin: 1.5em 0;
+  padding: 18px 22px;
+  background: var(--card);
+  border-left: 4px solid var(--o);
+  border-radius: 0 14px 14px 0;
+  color: var(--soft);
+}
+.prose code {
+  padding: 2px 6px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--ink);
+  font: 500 0.88em/1.4 var(--m);
+}
+.prose .guide-code {
+  margin: 12px 0 6px;
+  padding: 14px 16px;
+  background: var(--code-bg);
+  border: 1px solid var(--code-border);
+  border-radius: 12px;
+  color: var(--code-fg);
+  font: 500 13.5px/1.8 var(--m);
+  white-space: pre;
+  overflow-x: auto;
+}
+.prose .guide-code code {
+  padding: 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+}
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+/* Cycle Pomodoro en 4 cartes */
+
+.prose .cycle {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 22px 0 8px;
+  padding: 0;
+  list-style: none;
+}
+.prose .cycle li {
+  display: block;
+  padding: 18px 18px 20px;
+  background: var(--step-bg);
+  border-radius: 14px;
+  color: var(--ink);
+}
+.prose .cycle li:last-child {
+  background: var(--step-strong-bg);
+  color: var(--step-strong-fg);
+}
+.cycle-num {
+  display: block;
+  margin-bottom: 12px;
+  font: 600 12px/1.2 var(--m);
+  letter-spacing: 0.06em;
+  color: var(--od-strong);
+}
+.prose .cycle li:last-child .cycle-num {
+  color: var(--step-strong-soft);
+}
+.prose .cycle h3 {
+  margin: 0 0 6px;
+  font-size: 19px;
+  font-weight: 800;
+  color: inherit;
+}
+.prose .cycle p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--step-soft);
+}
+.prose .cycle li:last-child p {
+  color: var(--step-strong-soft);
+}
+
+/* Encadré et tableau de faits */
+
+.callout {
+  margin: 28px 0;
+  padding: 18px 22px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--o);
+  border-radius: 0 14px 14px 0;
+  color: var(--soft);
+  font-size: 16px;
+  line-height: 1.6;
+}
+.callout strong {
+  color: var(--ink);
+}
+
+.fact-table {
+  width: 100%;
+  margin: 22px 0 8px;
+  border-collapse: collapse;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  font-size: 15.5px;
+  line-height: 1.5;
+}
+.fact-table th,
+.fact-table td {
+  padding: 12px 16px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+.fact-table tr:last-child th,
+.fact-table tr:last-child td {
+  border-bottom: 0;
+}
+.fact-table th {
+  width: 38%;
+  background: var(--bg);
+  color: var(--ink);
+  font-weight: 700;
+}
+.fact-table td {
+  color: var(--soft);
+}
+
+/* Étape suivante */
+
+.next-step {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 44px 0 0;
+  padding: 22px 24px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+.next-step p {
+  margin: 0;
+  color: var(--soft);
+  font-size: 15.5px;
+  line-height: 1.55;
+}
+.next-step strong {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--ink);
+  font-size: 18px;
+}
+
+/* Hub /guide/ */
+
+.guide-hub {
+  padding-top: 56px;
+}
+.guide-hub .grid {
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+.guide-hub .feat:first-child {
+  grid-column: auto;
+}
+.guide-hub .feat h3 {
+  font-size: 24px;
+}
+.guide-hub .feat h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+.guide-hub .feat h3 a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+.guide-hub .feat p {
+  margin-bottom: 18px;
+}
+.guide-hub .feat-more {
+  margin-top: auto;
+  font-size: 15px;
+  font-weight: 700;
+}
+.guide-hub .feat-more a {
+  display: inline-block;
+  min-height: 40px;
+  padding: 8px 0;
+  color: var(--od);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+.guide-hub .feat-more a:hover {
+  color: var(--od-strong);
+}
+.guide-hub .feat:first-child .feat-more a {
+  color: var(--on-accent);
+}
+.guide-hub .feat-more span {
+  margin-left: 5px;
+  transition: transform 0.16s ease-out;
+}
+.guide-hub .feat-more a:hover span {
+  transform: translateX(3px);
+}
+
+/* Lien retour / guides associés */
+
+.related {
+  margin-top: 48px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+.related h2 {
+  margin-bottom: 14px;
+  font-size: 22px;
+  letter-spacing: -0.01em;
+}
+.related ul {
+  display: grid;
+  gap: 10px;
+  padding: 0;
+  list-style: none;
+}
+.related li {
+  margin: 0;
+}
+.related a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 12px 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 15.5px;
+  text-decoration: none;
+  transition: border-color 0.16s ease-out, transform 0.16s ease-out;
+}
+.related a:hover {
+  border-color: var(--o);
+  transform: translateY(-2px);
+}
+.related a span[aria-hidden="true"] {
+  margin-left: auto;
+  color: var(--od);
+}
+
+/* Responsive */
+
+@media (max-width: 760px) {
+  .guide-hero {
+    padding-top: 36px;
+  }
+  .guide-article {
+    padding-top: 30px;
+  }
+  .prose .cycle {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .guide-hub .grid {
+    grid-template-columns: 1fr;
+  }
+  .toc {
+    padding: 18px 20px;
+  }
+}
+@media (max-width: 460px) {
+  .prose .cycle {
+    grid-template-columns: 1fr;
+  }
+  .next-step {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .related a,
+  .guide-hub .feat-more span {
+    transition: none;
+  }
+}

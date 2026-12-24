@@ -383,6 +383,7 @@ h1[tabindex="-1"]:focus {
   padding: 6px 0;
   color: var(--soft);
   text-decoration: none;
+  white-space: nowrap;
   transition: color 0.16s ease-out;
 }
 .links a:hover {
@@ -1058,7 +1059,8 @@ h2 {
 .rel {
   padding-top: 56px;
 }
-.rel h1 {
+.rel h1,
+.rel h2 {
   margin-bottom: 14px;
   font-size: clamp(38px, 5.6vw, 64px);
   font-weight: 800;
@@ -1502,11 +1504,11 @@ h2 {
   }
 }
 
-/* En-tête : cinq liens + sélecteur de langue, on resserre avant le menu mobile */
+/* En-tête : six liens + sélecteur de langue, on resserre avant le menu mobile */
 @media (max-width: 1080px) {
   .links {
-    gap: 18px;
-    font-size: 15px;
+    gap: 12px;
+    font-size: 14px;
   }
 }
 

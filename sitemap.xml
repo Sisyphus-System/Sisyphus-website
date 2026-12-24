@@ -3,30 +3,100 @@
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://www.sisyphusapp.us.ci/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.sisyphusapp.us.ci/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sisyphusapp.us.ci/en/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sisyphusapp.us.ci/" />
   </url>
   <url>
     <loc>https://www.sisyphusapp.us.ci/en/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.sisyphusapp.us.ci/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sisyphusapp.us.ci/en/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sisyphusapp.us.ci/" />
   </url>
   <url>
     <loc>https://www.sisyphusapp.us.ci/comparatif/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.sisyphusapp.us.ci/comparatif/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sisyphusapp.us.ci/en/comparatif/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sisyphusapp.us.ci/comparatif/" />
   </url>
   <url>
     <loc>https://www.sisyphusapp.us.ci/en/comparatif/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.sisyphusapp.us.ci/comparatif/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sisyphusapp.us.ci/en/comparatif/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sisyphusapp.us.ci/comparatif/" />
+  </url>
+  <url>
+    <loc>https://www.sisyphusapp.us.ci/minuteur-pomodoro-en-ligne/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.sisyphusapp.us.ci/minuteur-pomodoro-en-ligne/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.sisyphusapp.us.ci/en/pomodoro-timer/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sisyphusapp.us.ci/minuteur-pomodoro-en-ligne/" />
+  </url>
+  <url>
+    <loc>https://www.sisyphusapp.us.ci/en/pomodoro-timer/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.sisyphusapp.us.ci/minuteur-pomodoro-en-ligne/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.sisyphusapp.us.ci/en/pomodoro-timer/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sisyphusapp.us.ci/minuteur-pomodoro-en-ligne/" />
+  </url>
+  <url>
+    <loc>https://www.sisyphusapp.us.ci/guide/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.sisyphusapp.us.ci/guide/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.sisyphusapp.us.ci/en/guide/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sisyphusapp.us.ci/guide/" />
+  </url>
+  <url>
+    <loc>https://www.sisyphusapp.us.ci/en/guide/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.sisyphusapp.us.ci/guide/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.sisyphusapp.us.ci/en/guide/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sisyphusapp.us.ci/guide/" />
+  </url>
+  <url>
+    <loc>https://www.sisyphusapp.us.ci/guide/methode-pomodoro/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.sisyphusapp.us.ci/guide/methode-pomodoro/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.sisyphusapp.us.ci/en/guide/pomodoro-technique/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sisyphusapp.us.ci/guide/methode-pomodoro/" />
+  </url>
+  <url>
+    <loc>https://www.sisyphusapp.us.ci/en/guide/pomodoro-technique/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.sisyphusapp.us.ci/guide/methode-pomodoro/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.sisyphusapp.us.ci/en/guide/pomodoro-technique/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sisyphusapp.us.ci/guide/methode-pomodoro/" />
+  </url>
+  <url>
+    <loc>https://www.sisyphusapp.us.ci/guide/minuteur-pomodoro-windows-linux/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.sisyphusapp.us.ci/guide/minuteur-pomodoro-windows-linux/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.sisyphusapp.us.ci/en/guide/pomodoro-timer-windows-linux/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sisyphusapp.us.ci/guide/minuteur-pomodoro-windows-linux/" />
+  </url>
+  <url>
+    <loc>https://www.sisyphusapp.us.ci/en/guide/pomodoro-timer-windows-linux/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.sisyphusapp.us.ci/guide/minuteur-pomodoro-windows-linux/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.sisyphusapp.us.ci/en/guide/pomodoro-timer-windows-linux/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sisyphusapp.us.ci/guide/minuteur-pomodoro-windows-linux/" />
+  </url>
+  <url>
+    <loc>https://www.sisyphusapp.us.ci/guide/pomodoro-etudiant/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.sisyphusapp.us.ci/guide/pomodoro-etudiant/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.sisyphusapp.us.ci/en/guide/pomodoro-for-students/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sisyphusapp.us.ci/guide/pomodoro-etudiant/" />
+  </url>
+  <url>
+    <loc>https://www.sisyphusapp.us.ci/en/guide/pomodoro-for-students/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.sisyphusapp.us.ci/guide/pomodoro-etudiant/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.sisyphusapp.us.ci/en/guide/pomodoro-for-students/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sisyphusapp.us.ci/guide/pomodoro-etudiant/" />
   </url>
 </urlset>
