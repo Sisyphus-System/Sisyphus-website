@@ -22,6 +22,9 @@ const I18N = {
     copyStatusDone: "Commandes copiées dans le presse-papiers.",
     copyStatusFailed:
       "La copie automatique a échoué. Sélectionnez les commandes à la main.",
+    contactEmailCopied: "Adresse e-mail copiée dans le presse-papiers.",
+    contactCopyFailed:
+      "La copie automatique a échoué. Sélectionnez le texte à la main.",
     channelLatest: (name, tag, date) =>
       `Canal ${name} : ${tag}` + (date ? ` — ${date}` : ""),
     viewRelease: "Voir la release",
@@ -53,6 +56,9 @@ const I18N = {
     copyStatusDone: "Commands copied to the clipboard.",
     copyStatusFailed:
       "Automatic copy failed. Please select the commands manually.",
+    contactEmailCopied: "Email address copied to the clipboard.",
+    contactCopyFailed:
+      "Automatic copy failed. Please select the text manually.",
     channelLatest: (name, tag, date) =>
       `Channel ${name}: ${tag}` + (date ? ` — ${date}` : ""),
     viewRelease: "View release",
@@ -161,6 +167,31 @@ if (header && menuToggle && siteLinks) {
   });
 }
 
+// Copie dans le presse-papiers, avec repli pour les contextes non sécurisés
+// (file://, http://).
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    const area = document.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+    document.body.append(area);
+    area.select();
+    let ok = false;
+    try {
+      ok = document.execCommand("copy");
+    } catch {
+      ok = false;
+    }
+    area.remove();
+    return ok;
+  }
+}
+
 // Bouton « Copier » du bloc de commandes (page d'accueil).
 const copyBtn = $("copy-code");
 if (copyBtn) {
@@ -170,26 +201,7 @@ if (copyBtn) {
   let copyReset = null;
   copyBtn.onclick = async () => {
     const text = cloneCode.textContent;
-    let ok = false;
-    try {
-      await navigator.clipboard.writeText(text);
-      ok = true;
-    } catch {
-      // Repli pour les contextes non sécurisés (file://, http://).
-      const area = document.createElement("textarea");
-      area.value = text;
-      area.setAttribute("readonly", "");
-      area.style.position = "fixed";
-      area.style.opacity = "0";
-      document.body.append(area);
-      area.select();
-      try {
-        ok = document.execCommand("copy");
-      } catch {
-        ok = false;
-      }
-      area.remove();
-    }
+    const ok = await copyText(text);
     clearTimeout(copyReset);
     copyLabel.textContent = ok ? T.copied : T.copyFailed;
     copyBtn.setAttribute("aria-label", ok ? T.copyLabelDone : T.copyLabelFailed);
@@ -205,6 +217,30 @@ if (copyBtn) {
     }, 2500);
   };
 }
+
+// Bouton « Copier » de la section contact : adresse e-mail.
+document.querySelectorAll("[data-copy-value]").forEach((btn) => {
+  const label = btn.querySelector("[data-copy-label]") || btn;
+  const originalLabel = label.textContent;
+  const status = btn.dataset.copyStatus ? $(btn.dataset.copyStatus) : null;
+  let reset = null;
+  btn.addEventListener("click", async () => {
+    const ok = await copyText(btn.dataset.copyValue || "");
+    clearTimeout(reset);
+    label.textContent = ok ? T.copied : T.copyFailed;
+    btn.classList.toggle("done", ok);
+    if (status) {
+      status.textContent = ok
+        ? T.contactEmailCopied
+        : T.contactCopyFailed;
+    }
+    reset = setTimeout(() => {
+      label.textContent = originalLabel;
+      btn.classList.remove("done");
+      if (status) status.textContent = "";
+    }, 2500);
+  });
+});
 
 // Hero : met en pause les illustrations animées lorsqu'elles quittent l'écran.
 const hero = document.querySelector(".hero");
