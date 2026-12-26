@@ -1801,6 +1801,55 @@ h2 {
     margin-bottom: 28px;
   }
 }
+/* Composition volontairement décalée : chaque carte a sa hauteur et son inclinaison. */
+@media (min-width: 961px) {
+  .shelf {
+    padding-block: 24px 40px;
+  }
+  .float-focus,
+  .float-side {
+    position: relative;
+    z-index: 1;
+    transform: none;
+  }
+  .float-focus {
+    margin-right: -28px;
+    translate: 0 92px;
+    rotate: -4deg;
+  }
+  .float-app {
+    translate: 0 -8px;
+  }
+  .float-side {
+    gap: 56px;
+  }
+  .float-side > :first-child {
+    margin-left: -34px;
+    translate: 0 -62px;
+    rotate: 3.5deg;
+  }
+  .float-side > :last-child {
+    margin-left: 26px;
+    translate: 0 34px;
+    rotate: -2.5deg;
+  }
+}
+@media (max-width: 600px) {
+  .float-focus {
+    width: 88%;
+    rotate: -2.5deg;
+  }
+  .float-side > :first-child {
+    width: 82%;
+    justify-self: end;
+    rotate: 2.5deg;
+  }
+  .float-side > :last-child {
+    width: 68%;
+    margin-left: 6px;
+    rotate: -2deg;
+  }
+}
 @media (max-width: 960px) {
   .shelf {
     grid-template-columns: repeat(2, minmax(0, 1fr));
