@@ -1681,21 +1681,18 @@ h2 {
 }
 .climb {
   display: flex;
-  flex: 1;
   flex-direction: column;
   gap: 16px;
   padding-top: 32px;
 }
 .climb-bars {
   display: flex;
-  flex: 1;
   align-items: flex-end;
   gap: 6px;
-  min-height: 180px;
+  height: 170px;
 }
 .climb-bars span,
 .climb-bars i {
-  position: relative;
   display: flex;
   flex: 25 1 0;
   align-items: flex-end;
@@ -1721,18 +1718,6 @@ h2 {
 }
 .climb-bars i.long {
   flex-grow: 18;
-}
-/* Le rocher posé sur la session en cours */
-.climb-bars .now::after {
-  content: "";
-  position: absolute;
-  bottom: calc(100% + 2px);
-  left: 50%;
-  width: 30px;
-  height: 30px;
-  translate: -50% 0;
-  border-radius: 50%;
-  background: radial-gradient(circle at 36% 34%, #6b6560, #2b2622 70%);
 }
 .climb-legend {
   display: flex;
