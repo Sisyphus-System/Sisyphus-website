@@ -242,14 +242,6 @@ document.querySelectorAll("[data-copy-value]").forEach((btn) => {
   });
 });
 
-// Hero : met en pause les illustrations animées lorsqu'elles quittent l'écran.
-const hero = document.querySelector(".hero");
-if (hero && "IntersectionObserver" in window) {
-  new IntersectionObserver(([entry]) => {
-    hero.classList.toggle("is-offscreen", !entry.isIntersecting);
-  }).observe(hero);
-}
-
 // Page Releases : lit les releases GitHub et associe chaque fichier à son bouton.
 // Windows amd64 et Linux AppImage amd64 uniquement (aucun bouton ARM dans le HTML).
 const slug = REPO.replace(/^https:\/\/github\.com\//, "").replace(
