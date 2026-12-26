@@ -1492,14 +1492,14 @@ h2 {
   position: absolute;
   inset: 4px 0;
   z-index: -1;
-  border: 1px solid transparent;
+  background: color-mix(in srgb, var(--card) 55%, transparent);
+  border: 1px solid var(--line-strong);
   border-radius: 99px;
   transition: background-color 0.18s ease-out, border-color 0.18s ease-out,
     box-shadow 0.18s ease-out;
 }
 .site-header.scrolled nav::before {
   background: color-mix(in srgb, var(--card) 82%, transparent);
-  border-color: var(--line);
   box-shadow: var(--shadow-header);
   -webkit-backdrop-filter: blur(14px) saturate(1.4);
   backdrop-filter: blur(14px) saturate(1.4);
@@ -1679,32 +1679,87 @@ h2 {
   padding-top: 24px;
   font: 600 13px var(--m);
 }
-.cycle {
+.climb {
   display: flex;
-  align-items: stretch;
-  gap: 6px;
+  flex: 1;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 32px;
 }
-.cycle span,
-.cycle i {
-  display: grid;
-  place-items: center;
+.climb-bars {
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  gap: 6px;
+  min-height: 180px;
+}
+.climb-bars span,
+.climb-bars i {
+  position: relative;
+  display: flex;
+  flex: 25 1 0;
+  align-items: flex-end;
+  justify-content: center;
   min-width: 0;
-  min-height: 96px;
-  border-radius: 10px;
+  height: var(--h);
+  padding-bottom: 10px;
+  border-radius: 10px 10px 6px 6px;
   font-style: normal;
 }
-.cycle span {
-  flex: var(--f) 1 0;
+.climb-bars span {
   background: var(--on-accent);
   color: #fff;
 }
-.cycle i {
-  flex: 8 1 0;
+.climb-bars span.next {
+  background: transparent;
+  border: 2px dashed var(--on-accent);
+  color: var(--on-accent);
+}
+.climb-bars i {
+  flex: 11 1 0;
   background: rgba(255, 255, 255, 0.5);
 }
-.cycle i.long {
-  flex: 17 1 0;
+.climb-bars i.long {
+  flex-grow: 18;
 }
+/* Le rocher posé sur la session en cours */
+.climb-bars .now::after {
+  content: "";
+  position: absolute;
+  bottom: calc(100% + 2px);
+  left: 50%;
+  width: 30px;
+  height: 30px;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 34%, #6b6560, #2b2622 70%);
+}
+.climb-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  font-size: 12px;
+}
+.bento .feat:first-child .climb-legend {
+  max-width: none;
+  font-size: 12px;
+}
+.climb-legend span::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 7px;
+  border-radius: 3px;
+  background: var(--on-accent);
+}
+.climb-legend .key-break::before {
+  background: rgba(255, 255, 255, 0.6);
+}
+.climb-legend b {
+  margin-left: auto;
+}
+
 .laps {
   display: grid;
   gap: 6px;
