@@ -645,6 +645,49 @@
                 Gratuit
               </li>
             </ul>
+            <figure class="preview">
+              <div class="preview-window" aria-hidden="true">
+                <div class="preview-bar">
+                  <span class="code-dots"><i></i><i></i><i></i></span>
+                  <span>Aperçu du minuteur</span>
+                </div>
+                <div class="preview-body">
+                  <div class="preview-timer">
+                    <svg viewBox="0 0 160 160" width="200" height="200">
+                      <circle class="ring-track" cx="80" cy="80" r="70" />
+                      <circle class="ring-value" cx="80" cy="80" r="70" />
+                    </svg>
+                    <div class="preview-time">
+                      <strong>18:42</strong>
+                      <span>Concentration</span>
+                    </div>
+                  </div>
+                  <div class="preview-climb">
+                    <div class="preview-task">
+                      <span>Tâche en cours</span>
+                      <strong>Réviser le chapitre 3</strong>
+                    </div>
+                    <svg class="slope" viewBox="0 0 520 200">
+                      <path class="slope-ground" d="M10 185 510 35V190a6 6 0 0 1-6 6H16a6 6 0 0 1-6-6Z" />
+                      <path class="slope-todo" d="M10 185 510 35" />
+                      <path class="slope-done" d="M10 185 200 128" />
+                      <circle class="slope-mark is-done" cx="135" cy="147.5" r="7" />
+                      <circle class="slope-mark" cx="260" cy="110" r="7" />
+                      <circle class="slope-mark" cx="385" cy="72.5" r="7" />
+                      <circle class="slope-mark" cx="510" cy="35" r="7" />
+                      <g class="boulder">
+                        <circle cx="191.5" cy="100" r="28" />
+                        <path d="m178 92 11-9M197 112l12-10M186 108l6 4" />
+                      </g>
+                    </svg>
+                    <p class="preview-session">Session 2 sur 4</p>
+                  </div>
+                </div>
+              </div>
+              <figcaption>
+                <a href="minuteur-pomodoro-en-ligne/">Essayer le minuteur en ligne <span aria-hidden="true">→</span></a>
+              </figcaption>
+            </figure>
           </div>
         </header>
 
@@ -658,7 +701,7 @@
           <p class="sub">
             Rien qui vous distraie de ce que vous êtes venu faire.
           </p>
-          <div class="grid">
+          <div class="grid bento">
             <article class="feat">
               <span class="feat-icon" aria-hidden="true">
                 <svg
@@ -681,6 +724,13 @@
                 minutes. Le rocher avance avec vous et montre le chemin
                 parcouru.
               </p>
+
+              <div class="feat-visual cycle" aria-hidden="true">
+                <span style="--f: 25">25</span><i>5</i>
+                <span style="--f: 25">25</span><i>5</i>
+                <span style="--f: 25">25</span><i>5</i>
+                <span style="--f: 25">25</span><i class="long">15</i>
+              </div>
             </article>
             <article class="feat">
               <span class="feat-icon" aria-hidden="true">
@@ -704,6 +754,12 @@
                 Mesurez une tâche sans limite de durée et marquez des tours pour
                 suivre chaque étape.
               </p>
+
+              <div class="feat-visual laps" aria-hidden="true">
+                <span><b>Tour 3</b>04:12.8</span>
+                <span><b>Tour 2</b>06:47.1</span>
+                <span><b>Tour 1</b>05:03.5</span>
+              </div>
             </article>
             <article class="feat">
               <span class="feat-icon" aria-hidden="true">
@@ -765,18 +821,16 @@
               <p>Après 4 sessions, une longue pause de 15 à 30 minutes.</p>
             </li>
           </ol>
-          <p class="compare-cta">
+          <p class="chip-links">
             <a href="guide/methode-pomodoro/"
               >Lire le guide complet de la méthode Pomodoro
               <span aria-hidden="true">→</span></a
             >
-          </p>
-          <p class="compare-cta">
+
             <a href="minuteur-pomodoro-en-ligne/"
               >Essayer le minuteur Pomodoro en ligne
               <span aria-hidden="true">→</span></a
             >
-            <span aria-hidden="true">&nbsp;·&nbsp;</span>
             <a href="guide/pomodoro-etudiant/"
               >Réviser avec Pomodoro (guide étudiant)
               <span aria-hidden="true">→</span></a
@@ -905,12 +959,15 @@ git checkout -b mon-idee</code></pre>
           </div>
         </section>
 
-        <section class="w block" id="faq" aria-labelledby="faq-title">
+        <section class="w block split" id="faq" aria-labelledby="faq-title">
+          <div class="split-head">
           <p class="kicker">04 — Questions</p>
           <h2 id="faq-title">Questions fréquentes</h2>
           <p class="sub">
             Tout ce qu'il faut savoir avant de lancer votre première session.
           </p>
+          </div>
+          <div class="split-body">
           <div class="faq">
             <details class="faq-item">
               <summary>
@@ -994,9 +1051,11 @@ git checkout -b mon-idee</code></pre>
               </p>
             </details>
           </div>
+          </div>
         </section>
 
-        <section class="w block" id="contact" aria-labelledby="contact-title">
+        <section class="w block split" id="contact" aria-labelledby="contact-title">
+          <div class="split-head">
           <p class="kicker">05 — Contact</p>
           <h2 id="contact-title">Écrivez-nous</h2>
           <p class="sub">
@@ -1005,6 +1064,8 @@ git checkout -b mon-idee</code></pre>
               >contact@sisyphusapp.us.ci</a
             >. L'équipe lit chaque message.
           </p>
+          </div>
+          <div class="split-body">
           <div class="contact-mailbar">
             <a class="contact-address" href="mailto:contact@sisyphusapp.us.ci">
               <span class="feat-icon" aria-hidden="true">
@@ -1058,6 +1119,7 @@ git checkout -b mon-idee</code></pre>
             role="status"
             aria-live="polite"
           ></span>
+          </div>
 
         </section>
 
