@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Sisyphus : minuteur Pomodoro gratuit et chronomètre open source</title>
+    <title>Sisyphus : minuteur Pomodoro et chronomètre open source</title>
     <meta
       name="description"
-      content="Sisyphus : minuteur Pomodoro (25 min de focus, pauses de 5 min, pause longue après 4 sessions) et chronomètre, gratuit, open source sous GPL-3.0 pour Windows et Linux."
+      content="Minuteur Pomodoro (25 min de focus, pauses de 5 min, pause longue après 4 sessions) et chronomètre open source, gratuit sous GPL-3.0 pour Windows et Linux."
     />
     <meta name="author" content="Sisyphus System" />
     <link rel="canonical" href="https://www.sisyphusapp.us.ci/" />
@@ -66,11 +66,11 @@
     <meta property="og:url" content="https://www.sisyphusapp.us.ci/" />
     <meta
       property="og:title"
-      content="Sisyphus : minuteur Pomodoro gratuit et chronomètre open source"
+      content="Sisyphus : minuteur Pomodoro et chronomètre open source"
     />
     <meta
       property="og:description"
-      content="Sisyphus : minuteur Pomodoro (25 min de focus, pauses de 5 min, pause longue après 4 sessions) et chronomètre, gratuit, open source sous GPL-3.0 pour Windows et Linux."
+      content="Minuteur Pomodoro (25 min de focus, pauses de 5 min, pause longue après 4 sessions) et chronomètre open source, gratuit sous GPL-3.0 pour Windows et Linux."
     />
     <meta
       property="og:image"
@@ -86,11 +86,11 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
-      content="Sisyphus : minuteur Pomodoro gratuit et chronomètre open source"
+      content="Sisyphus : minuteur Pomodoro et chronomètre open source"
     />
     <meta
       name="twitter:description"
-      content="Sisyphus : minuteur Pomodoro (25 min de focus, pauses de 5 min, pause longue après 4 sessions) et chronomètre, gratuit, open source sous GPL-3.0 pour Windows et Linux."
+      content="Minuteur Pomodoro (25 min de focus, pauses de 5 min, pause longue après 4 sessions) et chronomètre open source, gratuit sous GPL-3.0 pour Windows et Linux."
     />
     <meta
       name="twitter:image"
@@ -136,10 +136,10 @@
             "@type": "WebPage",
             "@id": "https://www.sisyphusapp.us.ci/#webpage",
             "url": "https://www.sisyphusapp.us.ci/",
-            "name": "Sisyphus : minuteur Pomodoro gratuit et chronomètre open source",
-            "description": "Sisyphus : minuteur Pomodoro (25 min de focus, pauses de 5 min, pause longue après 4 sessions) et chronomètre, gratuit, open source sous GPL-3.0 pour Windows et Linux.",
+            "name": "Sisyphus : minuteur Pomodoro et chronomètre open source",
+            "description": "Minuteur Pomodoro (25 min de focus, pauses de 5 min, pause longue après 4 sessions) et chronomètre open source, gratuit sous GPL-3.0 pour Windows et Linux.",
             "inLanguage": "fr-FR",
-            "dateModified": "2026-12-24",
+            "dateModified": "2026-12-26",
             "isPartOf": { "@id": "https://www.sisyphusapp.us.ci/#website" },
             "about": { "@id": "https://www.sisyphusapp.us.ci/#application" },
             "primaryImageOfPage": {
@@ -293,7 +293,7 @@
       name="claude:search"
       content="Page de présentation de Sisyphus, une application open source de concentration avec minuteur pomodoro et chronomètre, gratuite pour Windows et Linux. Design clair et sombre, accent orange et illustrations animées."
     />
-    <!-- Polices auto-hébergées (conformité RGPD) : précharge la police du titre. -->
+    <!-- Polices auto-hébergées (conformité RGPD) : précharge les polices du premier écran. -->
     <link
       rel="preload"
       href="fonts/figtree-latin-wght-normal.woff2"
@@ -301,8 +301,29 @@
       type="font/woff2"
       crossorigin
     />
+    <link
+      rel="preload"
+      href="fonts/ibm-plex-mono-latin-500-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="fonts/ibm-plex-mono-latin-600-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
 
     <link rel="stylesheet" href="style.css" />
+    <noscript>
+      <style>
+        #releases[hidden] {
+          display: block !important;
+        }
+      </style>
+    </noscript>
   </head>
   <body>
     <a class="skip" href="#contenu">Aller au contenu</a>
@@ -383,7 +404,7 @@
             href="en/"
             hreflang="en"
             lang="en"
-            aria-label="Passer à la version anglaise"
+            aria-label="EN — Passer à la version anglaise"
             title="Version anglaise"
             >EN</a
           >

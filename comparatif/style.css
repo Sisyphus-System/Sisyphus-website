@@ -528,6 +528,12 @@ a:focus-visible .ext {
   font-size: 13.5px;
   line-height: 1.5;
 }
+.cell-note a {
+  color: var(--od);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .table-note {
   max-width: 82ch;
   margin-top: 18px;

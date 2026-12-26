@@ -16,7 +16,7 @@ const I18N = {
     copy: "Copier",
     copied: "Copié !",
     copyFailed: "Copie impossible",
-    copyLabelDone: "Commandes copiées",
+    copyLabelDone: "Copié ! Commandes copiées",
     copyLabelFailed: "Copie impossible",
     copyLabel: "Copier les commandes",
     copyStatusDone: "Commandes copiées dans le presse-papiers.",
@@ -50,7 +50,7 @@ const I18N = {
     copy: "Copy",
     copied: "Copied!",
     copyFailed: "Copy failed",
-    copyLabelDone: "Commands copied",
+    copyLabelDone: "Copied! Commands copied",
     copyLabelFailed: "Copy failed",
     copyLabel: "Copy commands",
     copyStatusDone: "Commands copied to the clipboard.",
@@ -251,6 +251,7 @@ if (hero && "IntersectionObserver" in window) {
 }
 
 // Page Releases : lit les releases GitHub et associe chaque fichier à son bouton.
+// Windows amd64 et Linux AppImage amd64 uniquement (aucun bouton ARM dans le HTML).
 const slug = REPO.replace(/^https:\/\/github\.com\//, "").replace(
   /(\.git)?\/?$/,
   "",
@@ -260,13 +261,7 @@ const kinds = {
     /(amd64|x64|x86_64)/i.test(f) &&
     /\.(exe|msi|zip)$/i.test(f) &&
     !/linux|appimage|darwin|mac/i.test(f),
-  winarm: (f) =>
-    /(arm64|aarch64)/i.test(f) &&
-    /\.(exe|msi|zip)$/i.test(f) &&
-    !/linux|darwin|mac/i.test(f),
   appimage: (f) => /\.appimage$/i.test(f) && !/(arm64|aarch64)/i.test(f),
-  appimagearm: (f) =>
-    /\.appimage$/i.test(f) && /(arm64|aarch64)/i.test(f),
 };
 const downloadIds = Object.keys(kinds).filter((id) => $(id));
 // Canaux : nightly (tag contenant « nightly »), beta (beta/alpha/rc/preview ou
@@ -275,15 +270,20 @@ const CHANNELS = { stable: "Stable", beta: "Beta", nightly: "Nightly" };
 const channelOf = (x) => {
   const tag = (x.tag_name || "").toLowerCase();
   if (/nightly/.test(tag)) return "nightly";
-  if (/(^|[-_.])(beta|alpha|rc|preview)/.test(tag) || x.prerelease)
-    return "beta";
+  if (PRERELEASE_TAG.test(tag) || x.prerelease) return "beta";
   return "stable";
 };
 const dateFormat = new Intl.DateTimeFormat(T.dateLocale, {
   dateStyle: "long",
 });
 
+const RELEASES_CACHE_KEY = "sisyphus-releases-v1";
+const RELEASES_CACHE_TTL = 5 * 60 * 1000;
+const RELEASES_TIMEOUT = 15000;
+const PRERELEASE_TAG = /(^|[-_.])(beta|alpha|rc|preview)/;
+
 let releases = [];
+let releasesState = "idle"; // idle | loading | loaded | error
 let channel = "stable";
 
 const labels = {};
@@ -339,7 +339,8 @@ function renderChannel() {
         const when = x.published_at || x.created_at;
         const c = channelOf(x);
         head.className = "loghead";
-        h.href = x.html_url;
+        h.href =
+          x.html_url || `${repoUrl}/releases/tag/${encodeURIComponent(x.tag_name)}`;
         h.textContent = x.tag_name;
         badge.className = "badge " + c;
         badge.textContent = CHANNELS[c];
@@ -370,31 +371,105 @@ function renderChannel() {
   }
 }
 
+// Les releases ne sont chargées qu'à l'ouverture de #releases, puis mises en
+// cache pour la session (5 min) afin d'éviter la limite de l'API GitHub.
+const isReleaseUrl = (u) =>
+  typeof u === "string" && /^https:\/\/github\.com\//.test(u);
+
+function slimReleases(payload) {
+  if (!Array.isArray(payload)) return [];
+  return payload
+    .filter((x) => x && typeof x === "object" && !x.draft && typeof x.tag_name === "string")
+    .map((x) => ({
+      tag_name: x.tag_name,
+      html_url: isReleaseUrl(x.html_url) ? x.html_url : "",
+      published_at: x.published_at || null,
+      created_at: x.created_at || null,
+      prerelease: Boolean(x.prerelease),
+      body: typeof x.body === "string" ? x.body.slice(0, 4000) : "",
+      assets: (Array.isArray(x.assets) ? x.assets : [])
+        .filter(
+          (a) =>
+            a &&
+            typeof a.name === "string" &&
+            isReleaseUrl(a.browser_download_url),
+        )
+        .map((a) => ({
+          name: a.name,
+          browser_download_url: a.browser_download_url,
+        })),
+    }))
+    .sort(
+      (a, b) =>
+        new Date(b.published_at || b.created_at) -
+        new Date(a.published_at || a.created_at),
+    );
+}
+
+function readReleasesCache() {
+  try {
+    const raw = sessionStorage.getItem(RELEASES_CACHE_KEY);
+    if (!raw) return null;
+    const cached = JSON.parse(raw);
+    if (
+      !cached ||
+      typeof cached !== "object" ||
+      !Array.isArray(cached.releases) ||
+      typeof cached.at !== "number" ||
+      Math.abs(Date.now() - cached.at) > RELEASES_CACHE_TTL
+    ) {
+      return null;
+    }
+    return cached.releases.every((x) => x && typeof x.tag_name === "string")
+      ? cached.releases
+      : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeReleasesCache(list) {
+  try {
+    sessionStorage.setItem(
+      RELEASES_CACHE_KEY,
+      JSON.stringify({ at: Date.now(), releases: list }),
+    );
+  } catch {
+    // Stockage plein ou indisponible : les releases restent affichées pour la page.
+  }
+}
+
+function applyReleases(list) {
+  releases = list;
+  if (!releases.some((x) => channelOf(x) === channel))
+    channel =
+      ["stable", "beta", "nightly"].find((c) =>
+        releases.some((x) => channelOf(x) === c),
+      ) || "stable";
+  renderChannels();
+  renderChannel();
+}
+
 async function loadReleases() {
-  if (!REPO) return;
+  if (!REPO || releasesState === "loading") return;
+  releasesState = "loading";
   const logEl = $("log");
   logEl?.setAttribute("aria-busy", "true");
   $("latest").textContent = T.loadingReleases;
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), RELEASES_TIMEOUT);
   try {
     const r = await fetch(
       `https://api.github.com/repos/${slug}/releases?per_page=100`,
+      { signal: controller.signal },
     );
     if (!r.ok) throw new Error(r.status);
-    releases = (await r.json())
-      .filter((x) => !x.draft)
-      .sort(
-        (a, b) =>
-          new Date(b.published_at || b.created_at) -
-          new Date(a.published_at || a.created_at),
-      );
-    if (!releases.some((x) => channelOf(x) === channel))
-      channel =
-        ["stable", "beta", "nightly"].find((c) =>
-          releases.some((x) => channelOf(x) === c),
-        ) || "stable";
-    renderChannels();
-    renderChannel();
+    const list = slimReleases(await r.json());
+    writeReleasesCache(list);
+    applyReleases(list);
+    releasesState = "loaded";
   } catch {
+    releasesState = "error";
     $("latest").textContent = T.loadReleasesFailed;
     const li = document.createElement("li");
     li.className = "empty";
@@ -406,8 +481,20 @@ async function loadReleases() {
     li.append(link);
     $("log").replaceChildren(li);
   } finally {
+    clearTimeout(timeoutId);
     logEl?.removeAttribute("aria-busy");
   }
+}
+
+function ensureReleases() {
+  if (releasesState === "loading" || releasesState === "loaded") return;
+  const cached = readReleasesCache();
+  if (cached) {
+    releasesState = "loaded";
+    applyReleases(cached);
+    return;
+  }
+  loadReleases();
 }
 
 $("channels").onclick = (e) => {
@@ -439,8 +526,6 @@ dialog.addEventListener("close", () => {
   dialogTrigger = null;
 });
 
-loadReleases();
-
 // Le titre de la page d'accueil vient du HTML (une seule source de vérité).
 const homeTitle = document.title;
 const releasesTitle = T.releasesTitle;
@@ -458,9 +543,10 @@ function route() {
   if (metaDescription && homeDescription) {
     metaDescription.content = rel ? releasesDescription : homeDescription;
   }
-  if (rel) scrollTo(0, 0);
-  else if (location.hash.length > 1)
-    $(location.hash.slice(1))?.scrollIntoView();
+  if (rel) {
+    scrollTo(0, 0);
+    ensureReleases();
+  } else if (location.hash.length > 1) $(location.hash.slice(1))?.scrollIntoView();
   if (changed) {
     const heading = rel ? $("releases-title") : $("home-title");
     heading?.focus({ preventScroll: true });

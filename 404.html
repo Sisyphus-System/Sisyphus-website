@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Page introuvable (404) | Sisyphus</title>
+    <meta
+      name="description"
+      content="La page demandée n'existe pas ou plus. Retrouvez l'accueil Sisyphus, le minuteur Pomodoro en ligne, les guides et le comparatif."
+    />
+    <meta name="robots" content="noindex, follow" />
+    <meta name="application-name" content="Sisyphus" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f3f1ee" />
+    <script>
+      // Applique le thème avant le premier rendu pour éviter tout flash clair/sombre.
+      (() => {
+        let theme = "light";
+        try {
+          const saved = localStorage.getItem("sisyphus-theme");
+          if (saved === "light" || saved === "dark") theme = saved;
+          else if (matchMedia("(prefers-color-scheme: dark)").matches)
+            theme = "dark";
+        } catch {}
+        document.documentElement.dataset.theme = theme;
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.content = theme === "dark" ? "#14110f" : "#f3f1ee";
+      })();
+    </script>
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link
+      rel="icon"
+      href="/favicon-48x48.png"
+      type="image/png"
+      sizes="48x48"
+    />
+    <link
+      rel="icon"
+      href="/favicon-96x96.png"
+      type="image/png"
+      sizes="96x96"
+    />
+    <link rel="apple-touch-icon" href="/128x128.png" />
+    <!-- Police auto-hébergée : précharge les polices du premier écran. -->
+    <link
+      rel="preload"
+      href="/fonts/figtree-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/ibm-plex-mono-latin-600-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#contenu">Aller au contenu</a>
+    <header class="site-header">
+      <nav class="w" aria-label="Navigation principale">
+        <a class="logo" href="/"
+          ><img src="/128x128.png" width="38" height="38" alt="" />Sisyphus</a
+        >
+        <div class="links" id="site-links">
+          <a href="/#fonctions">Fonctions</a>
+          <a href="/#methode">Méthode</a>
+          <a href="/guide/">Guides</a>
+          <a href="/#opensource">Open source</a>
+          <a href="/comparatif/">Comparatif</a>
+          <a href="/#releases">Releases</a>
+          <a class="lang-mobile" href="/en/" hreflang="en" lang="en"
+            >English</a
+          >
+        </div>
+        <div class="nav-actions">
+          <a
+            class="lang-switch"
+            href="/en/"
+            hreflang="en"
+            lang="en"
+            aria-label="EN — Passer à la version anglaise"
+            title="Version anglaise"
+            >EN</a
+          >
+          <a class="btn o nav-download" href="/#releases">Télécharger</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="contenu" tabindex="-1">
+      <section class="hero" aria-labelledby="notfound-title">
+        <div class="w">
+          <p class="eyebrow">Erreur 404</p>
+          <h1 id="notfound-title">Cette page est introuvable.</h1>
+          <p class="lead">
+            Le lien est peut-être obsolète ou mal orthographié. Revenez à
+            l'accueil ou ouvrez directement le minuteur Pomodoro en ligne.
+          </p>
+          <div class="cta">
+            <a class="btn k" href="/">Retour à l'accueil</a>
+            <a class="btn o" href="/minuteur-pomodoro-en-ligne/"
+              >Minuteur en ligne</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <section class="hero" lang="en" aria-labelledby="notfound-en-title">
+        <div class="w">
+          <p class="eyebrow">Error 404</p>
+          <h2 id="notfound-en-title">Page not found</h2>
+          <p class="lead">
+            This link may be outdated or misspelled. Head back to the English
+            home page, or open the online Pomodoro timer directly.
+          </p>
+          <div class="cta">
+            <a class="btn k" href="/en/">English home page</a>
+            <a class="btn o" href="/en/pomodoro-timer/">Online Pomodoro timer</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <figure class="w footer-quote">
+        <blockquote>
+          <p>Il faut imaginer Sisyphe heureux.</p>
+        </blockquote>
+        <figcaption>
+          Albert Camus, <cite>Le Mythe de Sisyphe</cite>
+        </figcaption>
+      </figure>
+      <div class="w footer-bar">
+        <div class="footer-brand">
+          <a class="logo" href="/"
+            ><img
+              src="/128x128.png"
+              width="30"
+              height="30"
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />Sisyphus</a
+          >
+          <p>Minuteur pomodoro et chronomètre open source.</p>
+        </div>
+        <nav class="footer-links" aria-label="Liens de pied de page">
+          <a href="/">Accueil</a>
+          <a href="/minuteur-pomodoro-en-ligne/">Minuteur en ligne</a>
+          <a href="/guide/">Guides</a>
+          <a href="/comparatif/">Comparatif</a>
+          <a href="/#fonctions">Fonctions</a>
+          <a href="/#methode">Méthode</a>
+          <a href="/#faq">FAQ</a>
+          <a href="/#contact">Contact</a>
+          <a href="/#releases">Releases</a>
+          <a href="/en/" hreflang="en" lang="en">English</a>
+          <a
+            href="https://github.com/Sisyphus-System/Sisyphus"
+            target="_blank"
+            rel="noopener noreferrer"
+            >GitHub</a
+          >
+        </nav>
+      </div>
+      <div class="w footer-bottom">
+        <p>© 2026 Sisyphus · Licence GPL-3.0</p>
+        <p>Pour Windows et Linux</p>
+      </div>
+    </footer>
+  </body>
+</html>

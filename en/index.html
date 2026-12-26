@@ -141,7 +141,7 @@
             "name": "Sisyphus: free open source Pomodoro timer and stopwatch",
             "description": "Sisyphus: free Pomodoro timer (25 min focus, 5 min breaks, long break after 4 sessions) and stopwatch, free and open source under GPL-3.0 for Windows and Linux.",
             "inLanguage": "en-US",
-            "dateModified": "2026-12-24",
+            "dateModified": "2026-12-26",
             "isPartOf": {
               "@id": "https://www.sisyphusapp.us.ci/en/#website"
             },
@@ -307,7 +307,7 @@
       name="claude:search"
       content="Overview page for Sisyphus, an open source focus app with a Pomodoro timer and stopwatch, free for Windows and Linux. Light and dark design, orange accent and animated illustrations."
     />
-    <!-- Self-hosted fonts (GDPR compliance): preload the heading font. -->
+    <!-- Self-hosted fonts (GDPR compliance): preload the first-screen fonts. -->
     <link
       rel="preload"
       href="../fonts/figtree-latin-wght-normal.woff2"
@@ -315,8 +315,29 @@
       type="font/woff2"
       crossorigin
     />
+    <link
+      rel="preload"
+      href="../fonts/ibm-plex-mono-latin-500-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="../fonts/ibm-plex-mono-latin-600-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
 
     <link rel="stylesheet" href="../style.css" />
+    <noscript>
+      <style>
+        #releases[hidden] {
+          display: block !important;
+        }
+      </style>
+    </noscript>
   </head>
   <body>
     <a class="skip" href="#content">Skip to content</a>
@@ -397,7 +418,7 @@
             href="../"
             hreflang="fr"
             lang="fr"
-            aria-label="Switch to the French version"
+            aria-label="FR — Switch to the French version"
             title="French version"
             >FR</a
           >

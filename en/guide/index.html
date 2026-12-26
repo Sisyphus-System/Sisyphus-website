@@ -209,10 +209,24 @@
       name="claude:search"
       content="Index of Sisyphus guides in English: the Pomodoro Technique (25/5 cycle, breaks, tips) and installing the free, open source Pomodoro timer for Windows and Linux."
     />
-    <!-- Self-hosted fonts (GDPR-friendly): preload the title font. -->
+    <!-- Self-hosted fonts (GDPR-friendly): preload the first-screen fonts. -->
     <link
       rel="preload"
       href="../../fonts/figtree-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="../../fonts/ibm-plex-mono-latin-500-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="../../fonts/ibm-plex-mono-latin-600-normal.woff2"
       as="font"
       type="font/woff2"
       crossorigin
@@ -312,7 +326,7 @@
             href="../../guide/"
             hreflang="fr"
             lang="fr"
-            aria-label="Switch to the French version"
+            aria-label="FR — Switch to the French version"
             title="French version"
             >FR</a
           >

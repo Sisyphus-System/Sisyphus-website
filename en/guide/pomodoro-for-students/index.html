@@ -147,7 +147,7 @@
             "description": "How to use the Pomodoro Technique for studying: 25/5 sessions, active recall, past papers, essays, real breaks and attention tips. Practical guide.",
             "inLanguage": "en-US",
             "datePublished": "2026-12-24",
-            "dateModified": "2026-12-24",
+            "dateModified": "2026-12-26",
             "isPartOf": {
               "@id": "https://www.sisyphusapp.us.ci/en/#website"
             },
@@ -195,7 +195,7 @@
             "description": "How to use the Pomodoro Technique for studying: 25/5 sessions, active recall, past papers, essays, real breaks and attention tips. Practical guide.",
             "inLanguage": "en-US",
             "datePublished": "2026-12-24",
-            "dateModified": "2026-12-24",
+            "dateModified": "2026-12-26",
             "author": {
               "@id": "https://www.sisyphusapp.us.ci/#organization"
             },
@@ -336,10 +336,24 @@
       name="claude:search"
       content="English guide for students: revising with the Pomodoro Technique (25-minute sessions, 5-minute breaks, a long break after four sessions), active recall, flashcards, past papers, essays, attention and ADHD handled carefully, common mistakes and FAQ. Introduces Sisyphus, an open source Pomodoro timer for Windows and Linux, and its free online timer."
     />
-    <!-- Self-hosted fonts (GDPR-friendly): preload the title font. -->
+    <!-- Self-hosted fonts (GDPR-friendly): preload the first-screen fonts. -->
     <link
       rel="preload"
       href="../../../fonts/figtree-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="../../../fonts/ibm-plex-mono-latin-500-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="../../../fonts/ibm-plex-mono-latin-600-normal.woff2"
       as="font"
       type="font/woff2"
       crossorigin
@@ -439,7 +453,7 @@
             href="../../../guide/pomodoro-etudiant/"
             hreflang="fr"
             lang="fr"
-            aria-label="Switch to the French version"
+            aria-label="FR — Switch to the French version"
             title="French version"
             >FR</a
           >
@@ -521,7 +535,7 @@
           <p class="guide-meta">
             <span
               >Updated on
-              <time datetime="2026-12-24">24 December 2026</time></span
+              <time datetime="2026-12-26">26 December 2026</time></span
             >
             <span class="sep" aria-hidden="true">·</span>
             <span>8 min read</span>
@@ -642,12 +656,12 @@
               clean concentration: often more than an afternoon of “revision”
               spent alternating notes and phone checks.
             </p>
-            <aside class="callout">
+            <div class="callout">
               <strong>25/5 is a starting point, not a sacred rule.</strong> If
               25 minutes feels long at first, try 15/5. If you are writing a
               dissertation, 40/10 may work better. The key is to keep sessions
               bounded and follow them with real breaks.
-            </aside>
+            </div>
           </section>
 
           <section id="session">
@@ -716,11 +730,11 @@
               clear trail prevents you from losing five minutes to restarting
               at the next session.
             </p>
-            <aside class="callout">
+            <div class="callout">
               <strong>Remember:</strong> a good revision session is not the one
               where you read the most, but the one where you can say at the
               end: “I can redo this without my notes.”
-            </aside>
+            </div>
           </section>
 
           <section id="examples">
@@ -851,10 +865,10 @@
                 sleep, especially before an exam.
               </li>
             </ul>
-            <aside class="callout">
+            <div class="callout">
               <strong>Simple rule:</strong> four genuinely focused sessions beat
               eight sessions interrupted by notifications.
-            </aside>
+            </div>
           </section>
 
           <section id="sisyphus">

@@ -189,7 +189,7 @@
             "name": "Sisyphus vs Forest, Focus To-Do, Pomofocus : comparatif 2026",
             "description": "Comparatif 2026 : Sisyphus, Forest, Focus To-Do, Pomofocus et Super Productivity. Prix, licence, plateformes et tâches : ce qui les différencie vraiment.",
             "inLanguage": "fr-FR",
-            "dateModified": "2026-12-23",
+            "dateModified": "2026-12-26",
             "isPartOf": { "@id": "https://www.sisyphusapp.us.ci/#website" },
             "about": { "@id": "https://www.sisyphusapp.us.ci/#application" },
             "breadcrumb": {
@@ -249,7 +249,7 @@
                 "name": "Sisyphus fonctionne-t-il sur mobile ?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Non. Sisyphus est une application de bureau disponible pour Windows (amd64) et Linux (AppImage amd64). Il n'existe pas de version mobile ou web à ce jour."
+                  "text": "Non. Sisyphus est une application de bureau disponible pour Windows (amd64) et Linux (AppImage amd64). Il n'existe pas d'application mobile. Un minuteur Pomodoro en ligne gratuit fonctionne aussi dans le navigateur, sur ordinateur comme sur mobile."
                 }
               },
               {
@@ -282,10 +282,24 @@
       }
     </script>
 
-    <!-- Polices auto-hébergées (conformité RGPD) : précharge la police du titre. -->
+    <!-- Polices auto-hébergées (conformité RGPD) : précharge les polices du premier écran. -->
     <link
       rel="preload"
       href="../fonts/figtree-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="../fonts/ibm-plex-mono-latin-500-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="../fonts/ibm-plex-mono-latin-600-normal.woff2"
       as="font"
       type="font/woff2"
       crossorigin
@@ -379,7 +393,7 @@
             href="../en/comparatif/"
             hreflang="en"
             lang="en"
-            aria-label="Passer à la version anglaise"
+            aria-label="EN — Passer à la version anglaise"
             title="Version anglaise"
             >EN</a
           >
@@ -913,7 +927,10 @@
                 <td class="is-sisyphus">
                   <span class="tag no">Non</span>
                   <span class="cell-note"
-                    >Pas de rapports ni de statistiques intégrées</span
+                    >Dans l'application de bureau : pas de rapports ni de
+                    statistiques. Le
+                    <a href="../minuteur-pomodoro-en-ligne/">minuteur en ligne</a>
+                    affiche des compteurs locaux.</span
                   >
                 </td>
                 <td>
@@ -1286,8 +1303,11 @@
             </summary>
             <p>
               Non. Sisyphus est une application de bureau disponible pour
-              Windows (amd64) et Linux (AppImage amd64). Il n'existe pas de
-              version mobile ou web à ce jour.
+              Windows (amd64) et Linux (AppImage amd64). Il n'existe pas
+              d'application mobile. Un
+              <a href="../minuteur-pomodoro-en-ligne/">minuteur Pomodoro en ligne gratuit</a>
+              fonctionne aussi dans le navigateur, sur ordinateur comme sur
+              mobile.
             </p>
           </details>
           <details class="faq-item">

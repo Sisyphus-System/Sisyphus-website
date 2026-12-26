@@ -192,7 +192,7 @@
             "name": "Sisyphus vs Forest, Focus To-Do, Pomofocus: 2026 comparison",
             "description": "2026 comparison: Sisyphus, Forest, Focus To-Do, Pomofocus and Super Productivity. Price, license, platforms and tasks: what really sets them apart.",
             "inLanguage": "en-US",
-            "dateModified": "2026-12-23",
+            "dateModified": "2026-12-26",
             "isPartOf": {
               "@id": "https://www.sisyphusapp.us.ci/en/#website"
             },
@@ -256,7 +256,7 @@
                 "name": "Does Sisyphus work on mobile?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "No. Sisyphus is a desktop application available for Windows (amd64) and Linux (amd64 AppImage). There is no mobile or web version to date."
+                  "text": "No. Sisyphus is a desktop application available for Windows (amd64) and Linux (amd64 AppImage). There is no mobile app. A free online Pomodoro timer is also available in the browser, on desktop and mobile."
                 }
               },
               {
@@ -289,10 +289,24 @@
       }
     </script>
 
-    <!-- Self-hosted fonts (GDPR compliance): preload the heading font. -->
+    <!-- Self-hosted fonts (GDPR compliance): preload the first-screen fonts. -->
     <link
       rel="preload"
       href="../../fonts/figtree-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="../../fonts/ibm-plex-mono-latin-500-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="../../fonts/ibm-plex-mono-latin-600-normal.woff2"
       as="font"
       type="font/woff2"
       crossorigin
@@ -391,7 +405,7 @@
             href="../../comparatif/"
             hreflang="fr"
             lang="fr"
-            aria-label="Switch to the French version"
+            aria-label="FR — Switch to the French version"
             title="French version"
             >FR</a
           >
@@ -926,7 +940,9 @@
                 <td class="is-sisyphus">
                   <span class="tag no">No</span>
                   <span class="cell-note"
-                    >No built-in reports or statistics</span
+                    >In the desktop app: no reports or statistics. The
+                    <a href="../pomodoro-timer/">online timer</a> shows local
+                    counters.</span
                   >
                 </td>
                 <td>
@@ -1295,8 +1311,9 @@
             </summary>
             <p>
               No. Sisyphus is a desktop application available for Windows
-              (amd64) and Linux (amd64 AppImage). There is no mobile or web
-              version to date.
+              (amd64) and Linux (amd64 AppImage). There is no mobile app. A
+              free <a href="../pomodoro-timer/">online Pomodoro timer</a> is
+              also available in the browser, on desktop and mobile.
             </p>
           </details>
           <details class="faq-item">

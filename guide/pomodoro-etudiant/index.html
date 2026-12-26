@@ -147,7 +147,7 @@
             "description": "Comment utiliser la méthode Pomodoro pour réviser : sessions 25/5, fiches, annales, mémoire, pauses et gestion de l'attention. Guide pratique étudiant.",
             "inLanguage": "fr-FR",
             "datePublished": "2026-12-24",
-            "dateModified": "2026-12-24",
+            "dateModified": "2026-12-26",
             "isPartOf": {
               "@id": "https://www.sisyphusapp.us.ci/#website"
             },
@@ -195,7 +195,7 @@
             "description": "Comment utiliser la méthode Pomodoro pour réviser : sessions 25/5, fiches, annales, mémoire, pauses et gestion de l'attention. Guide pratique étudiant.",
             "inLanguage": "fr-FR",
             "datePublished": "2026-12-24",
-            "dateModified": "2026-12-24",
+            "dateModified": "2026-12-26",
             "author": {
               "@id": "https://www.sisyphusapp.us.ci/#organization"
             },
@@ -336,10 +336,24 @@
       name="claude:search"
       content="Guide en français pour les étudiants : réviser avec la méthode Pomodoro (sessions de 25 minutes, pauses de 5 minutes, pause longue après quatre sessions), récupération active, fiches, annales, mémoire, gestion de l'attention et du TDAH avec prudence, erreurs fréquentes, FAQ. Présente Sisyphus, minuteur open source pour Windows et Linux, et son minuteur en ligne gratuit."
     />
-    <!-- Polices auto-hébergées (conformité RGPD) : précharge la police du titre. -->
+    <!-- Polices auto-hébergées (conformité RGPD) : précharge les polices du premier écran. -->
     <link
       rel="preload"
       href="../../fonts/figtree-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="../../fonts/ibm-plex-mono-latin-500-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="../../fonts/ibm-plex-mono-latin-600-normal.woff2"
       as="font"
       type="font/woff2"
       crossorigin
@@ -439,7 +453,7 @@
             href="../../en/guide/pomodoro-for-students/"
             hreflang="en"
             lang="en"
-            aria-label="Passer à la version anglaise"
+            aria-label="EN — Passer à la version anglaise"
             title="Version anglaise"
             >EN</a
           >
@@ -522,7 +536,7 @@
           <p class="guide-meta">
             <span
               >Mis à jour le
-              <time datetime="2026-12-24">24 décembre 2026</time></span
+              <time datetime="2026-12-26">26 décembre 2026</time></span
             >
             <span class="sep" aria-hidden="true">·</span>
             <span>Lecture 8 min</span>
@@ -653,12 +667,12 @@
               plus qu'une après-midi de «&nbsp;révisions&nbsp;» passée à
               alterner lecture et téléphone.
             </p>
-            <aside class="callout">
+            <div class="callout">
               <strong>Le 25/5 est un point de départ, pas une règle sacrée.</strong>
               Si 25 minutes vous paraissent longues au début, essayez 15/5. Si
               vous rédigez un mémoire, 40/10 peut mieux convenir. L'essentiel
               reste de garder des sessions bornées et de vraies pauses.
-            </aside>
+            </div>
           </section>
 
           <section id="seance">
@@ -731,12 +745,12 @@
               pause. Laisser une piste claire évite de perdre cinq minutes de
               remise en route à la session suivante.
             </p>
-            <aside class="callout">
+            <div class="callout">
               <strong>À retenir&nbsp;:</strong> une bonne session de révision
               n'est pas celle où vous avez le plus lu, mais celle dont vous
               pouvez dire à la fin&nbsp;: «&nbsp;je sais refaire cela sans mon
               cours.&nbsp;»
-            </aside>
+            </div>
           </section>
 
           <section id="exemples">
@@ -877,11 +891,11 @@
                 évaluation.
               </li>
             </ul>
-            <aside class="callout">
+            <div class="callout">
               <strong>Règle simple&nbsp;:</strong> mieux vaut quatre sessions
               réellement concentrées que huit sessions entrecoupées de
               notifications.
-            </aside>
+            </div>
           </section>
 
           <section id="sisyphus">

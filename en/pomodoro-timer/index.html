@@ -147,7 +147,7 @@
             "description": "Free online Pomodoro timer: 25-minute focus sessions, 5-minute breaks, cycle of four, task, sounds and local stats. No account, no ads.",
             "inLanguage": "en-US",
             "datePublished": "2026-12-24",
-            "dateModified": "2026-12-24",
+            "dateModified": "2026-12-26",
             "isPartOf": {
               "@id": "https://www.sisyphusapp.us.ci/en/#website"
             },
@@ -323,10 +323,24 @@
       name="claude:search"
       content="Free online Pomodoro timer usable directly in the page: 25-minute focus sessions, 5-minute breaks, a long break after four sessions, task field, settings, sounds and local stats. No account, no ads. Also introduces Sisyphus, an open source desktop Pomodoro timer and stopwatch for Windows and Linux."
     />
-    <!-- Self-hosted fonts (GDPR-friendly): preload the title font. -->
+    <!-- Self-hosted fonts (GDPR-friendly): preload the first-screen fonts. -->
     <link
       rel="preload"
       href="../../fonts/figtree-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="../../fonts/ibm-plex-mono-latin-500-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="../../fonts/ibm-plex-mono-latin-600-normal.woff2"
       as="font"
       type="font/woff2"
       crossorigin
@@ -427,7 +441,7 @@
             href="../../minuteur-pomodoro-en-ligne/"
             hreflang="fr"
             lang="fr"
-            aria-label="Switch to the French version"
+            aria-label="FR — Switch to the French version"
             title="French version"
             >FR</a
           >
@@ -596,6 +610,7 @@
 
             <div
               class="tm-stats"
+              role="group"
               aria-label="Timer statistics, stored locally"
             >
               <div>
@@ -705,6 +720,9 @@
               <p class="toc-title" id="toc-title">Contents</p>
               <ol>
                 <li><a href="#how-to-use">Use the timer</a></li>
+                <li>
+                  <a href="#who-for">Who is the online timer for?</a>
+                </li>
                 <li><a href="#why-online">Why an online timer?</a></li>
                 <li><a href="#options">Options and privacy</a></li>
                 <li><a href="#tips">Tips for your sessions</a></li>
@@ -873,12 +891,12 @@
                   browser. Interrupted or skipped sessions are not counted. If
                   you clear the site data, the counters go back to zero.
                 </p>
-                <aside class="callout">
+                <div class="callout">
                   <strong>Good to know:</strong> the tab title shows the time
                   remaining during a session, and the countdown stays accurate
                   when you switch tabs because it follows the scheduled end
                   time rather than page refreshes.
-                </aside>
+                </div>
               </section>
 
               <section id="tips">

@@ -171,7 +171,7 @@
             "description": "Download Sisyphus, a free and open source Pomodoro timer and stopwatch for Windows and Linux. Installation guide, release channels and first steps.",
             "inLanguage": "en-US",
             "datePublished": "2026-12-24",
-            "dateModified": "2026-12-24",
+            "dateModified": "2026-12-26",
             "isPartOf": {
               "@id": "https://www.sisyphusapp.us.ci/en/#website"
             },
@@ -222,7 +222,7 @@
             "description": "Download Sisyphus, a free and open source Pomodoro timer and stopwatch for Windows and Linux. Installation guide, release channels and first steps.",
             "inLanguage": "en-US",
             "datePublished": "2026-12-24",
-            "dateModified": "2026-12-24",
+            "dateModified": "2026-12-26",
             "author": { "@id": "https://www.sisyphusapp.us.ci/#organization" },
             "publisher": { "@id": "https://www.sisyphusapp.us.ci/#organization" },
             "mainEntityOfPage": {
@@ -267,7 +267,7 @@
                 "name": "Which systems does Sisyphus run on?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Sisyphus is available for Windows (amd64) and Linux (AppImage amd64). There is no mobile or web version at this time."
+                  "text": "Sisyphus is available for Windows (amd64) and Linux (AppImage amd64). There is no mobile app. A free online Pomodoro timer is also available in the browser, on desktop and mobile."
                 }
               },
               {
@@ -304,10 +304,24 @@
       name="claude:search"
       content="English installation guide for Sisyphus: a free and open source Pomodoro timer and stopwatch (GPL-3.0) for Windows amd64 and Linux AppImage amd64. Explains the Stable, Beta and Nightly release channels, with no account and no ads."
     />
-    <!-- Self-hosted fonts (GDPR-friendly): preload the title font. -->
+    <!-- Self-hosted fonts (GDPR-friendly): preload the first-screen fonts. -->
     <link
       rel="preload"
       href="../../../fonts/figtree-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="../../../fonts/ibm-plex-mono-latin-500-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="../../../fonts/ibm-plex-mono-latin-600-normal.woff2"
       as="font"
       type="font/woff2"
       crossorigin
@@ -407,7 +421,7 @@
             href="../../../guide/minuteur-pomodoro-windows-linux/"
             hreflang="fr"
             lang="fr"
-            aria-label="Switch to the French version"
+            aria-label="FR — Switch to the French version"
             title="French version"
             >FR</a
           >
@@ -488,7 +502,7 @@
           </p>
           <p class="guide-meta">
             <span
-              >Updated on <time datetime="2026-12-24">December 24, 2026</time
+              >Updated on <time datetime="2026-12-26">December 26, 2026</time
               ></span
             >
             <span class="sep" aria-hidden="true">·</span>
@@ -605,12 +619,12 @@
                 Open Sisyphus from the Start menu: your timer is ready.
               </li>
             </ol>
-            <aside class="callout">
+            <div class="callout">
               <strong>Tip:</strong> the
               <a href="../../#releases">Releases page on this site</a>
               automatically reads the versions published on GitHub and maps
               the right file to each download button.
-            </aside>
+            </div>
           </section>
 
           <section id="linux">
@@ -753,8 +767,9 @@
                 </summary>
                 <p>
                   Sisyphus is available for Windows (amd64) and Linux
-                  (AppImage amd64). There is no mobile or web version at this
-                  time.
+                  (AppImage amd64). There is no mobile app. A free
+                  <a href="../../pomodoro-timer/">online Pomodoro timer</a> is
+                  also available in the browser, on desktop and mobile.
                 </p>
               </details>
               <details class="faq-item">

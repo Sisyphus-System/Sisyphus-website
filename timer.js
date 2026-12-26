@@ -128,7 +128,10 @@
       resume: "Reprendre",
       cycle: (n, total) => `Session ${n}/${total}`,
       started: (label) => `${label} : c'est parti.`,
+      resumed: (label) => `${label} : reprise en cours.`,
       paused: "En pause.",
+      ready: (min) => `Prêt pour une session de ${min} minutes.`,
+      settingsSaved: "Réglages enregistrés.",
       switched: (label) => `Mode : ${label}.`,
       resetDone: "Minuteur réinitialisé.",
       skipped: (label) => `Passage à : ${label}.`,
@@ -147,7 +150,10 @@
       resume: "Resume",
       cycle: (n, total) => `Session ${n}/${total}`,
       started: (label) => `${label}: here we go.`,
+      resumed: (label) => `${label}: resumed.`,
       paused: "Paused.",
+      ready: (min) => `Ready for a ${min}-minute session.`,
+      settingsSaved: "Settings saved.",
       switched: (label) => `Mode: ${label}.`,
       resetDone: "Timer reset.",
       skipped: (label) => `Next up: ${label}.`,
@@ -207,6 +213,11 @@
     }
   }
   function clamp(value, min, max, fallback) {
+    // N'accepte que des nombres ou des chaînes non vides : un champ vidé
+    // ("" → 0) ou une valeur JSON aberrante (1e400 → Infinity) retombe sur
+    // la valeur par défaut au lieu d'être converti en butée.
+    if (typeof value !== "number" && typeof value !== "string") return fallback;
+    if (typeof value === "string" && value.trim() === "") return fallback;
     const n = Number(value);
     if (!Number.isFinite(n)) return fallback;
     return Math.min(max, Math.max(min, Math.round(n)));
@@ -570,6 +581,7 @@
       persistState();
     }
     render();
+    announce(L.settingsSaved);
   }
 
   // --- Événements ---
@@ -653,24 +665,41 @@
 
   const savedState = read(STATE_KEY, null);
   let restoredRunning = false;
+  let restoredPaused = false;
+  let restoredFinished = false;
   if (savedState && typeof savedState === "object") {
     if (["focus", "short", "long"].includes(savedState.mode)) {
       mode = savedState.mode;
     }
     const total = durationOf(mode);
-    if (savedState.running && typeof savedState.endAt === "number") {
-      const secs = Math.ceil((savedState.endAt - Date.now()) / 1000);
+    const savedEndAt = savedState.endAt;
+    if (
+      savedState.running &&
+      typeof savedEndAt === "number" &&
+      Number.isFinite(savedEndAt) &&
+      savedEndAt > 0
+    ) {
+      // Borne l'horodatage à la durée restante maximale du mode : un état
+      // corrompu ou une horloge modifiée ne peut pas bloquer le minuteur.
+      const cappedEndAt = Math.min(savedEndAt, Date.now() + total * 1000);
+      const secs = Math.ceil((cappedEndAt - Date.now()) / 1000);
       if (secs > 0) {
         running = true;
-        endAt = savedState.endAt;
+        endAt = cappedEndAt;
         remaining = Math.min(secs, total);
         restoredRunning = true;
       } else {
         remaining = 0;
         finishPhase(true);
+        restoredFinished = true;
       }
-    } else if (typeof savedState.remaining === "number" && savedState.remaining > 0) {
+    } else if (
+      typeof savedState.remaining === "number" &&
+      Number.isFinite(savedState.remaining) &&
+      savedState.remaining > 0
+    ) {
       remaining = Math.min(savedState.remaining, total);
+      restoredPaused = remaining < total;
     } else {
       remaining = total;
     }
@@ -681,6 +710,13 @@
   if (restoredRunning) {
     startTicker();
     persistState();
+    announce(L.resumed(phaseLabel()));
+  } else if (restoredPaused) {
+    announce(L.paused);
+  } else if (!restoredFinished) {
+    announce(
+      mode === "focus" ? L.ready(settings.focus) : L.switched(phaseLabel()),
+    );
   }
   render();
 })();

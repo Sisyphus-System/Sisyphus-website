@@ -23,8 +23,9 @@
 
 - Sisyphus is free and open source under GPL-3.0; there is no account, no ads and no subscription.
 - The desktop app is available for Windows (amd64) and Linux (amd64 AppImage) from GitHub Releases.
+- There is no mobile app: on phones and tablets, use the free online timer in the browser.
 - The online Pomodoro timer runs in any modern browser; it needs no account, stores settings and statistics locally in the browser, and uses no third-party trackers.
-- Default Pomodoro cycle: 25-minute focus session, 5-minute short break, and a long break after four sessions. Durations, break interval, automatic breaks, sound, notifications and daily goal are adjustable in the online timer.
+- Default Pomodoro cycle: 25-minute focus session, 5-minute short break, and a long break after four sessions. Durations, break interval, automatic breaks, sound and optional browser notifications are adjustable in the online timer.
 - The interface is available in French and English, with light and dark themes.
 
 ## Contact

@@ -25,8 +25,9 @@ Sisyphus focuses on two tools: a Pomodoro timer (25-minute sessions, 5-minute br
 
 - Sisyphus is free and open source under GPL-3.0; there is no account, no ads and no subscription.
 - The desktop app is available for Windows (amd64) and Linux (amd64 AppImage) from GitHub Releases.
+- There is no mobile app: on phones and tablets, use the free online timer in the browser.
 - The online Pomodoro timer runs in any modern browser; it needs no account, stores settings and statistics in localStorage, and uses no third-party trackers.
-- Default Pomodoro cycle: 25-minute focus session, 5-minute short break, and a long break after four sessions. Durations, long break interval, automatic breaks, sound, notifications and daily goal are adjustable in the online timer.
+- Default Pomodoro cycle: 25-minute focus session, 5-minute short break, and a long break after four sessions. Durations, long break interval, automatic breaks, sound and optional browser notifications are adjustable in the online timer.
 - The interface is available in French and English, with light and dark themes.
 
 ## Optional
@@ -35,5 +36,5 @@ Sisyphus focuses on two tools: a Pomodoro timer (25-minute sessions, 5-minute br
 - [Releases](https://github.com/Sisyphus-System/Sisyphus/releases): Windows amd64 et Linux AppImage amd64.
 - [Organisation GitHub](https://github.com/Sisyphus-System): organisation Sisyphus System.
 - Contact: contact@sisyphusapp.us.ci — the email to reach the Sisyphus team.
-- [llms-full.txt](https://www.sisyphusapp.us.ci/llms-full.txt): full content of the pages for AI engines.
+- [llms-full.txt](https://www.sisyphusapp.us.ci/llms-full.txt): extended summary of all pages and key facts for AI engines.
 - [Sitemap](https://www.sisyphusapp.us.ci/sitemap.xml): sitemap XML avec les versions FR et EN.

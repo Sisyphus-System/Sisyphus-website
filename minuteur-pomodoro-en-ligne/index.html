@@ -147,7 +147,7 @@
             "description": "Minuteur Pomodoro en ligne gratuit : sessions de 25 min, pauses de 5 min, tâche, sons et statistiques locales. Sans compte ni publicité.",
             "inLanguage": "fr-FR",
             "datePublished": "2026-12-24",
-            "dateModified": "2026-12-24",
+            "dateModified": "2026-12-26",
             "isPartOf": {
               "@id": "https://www.sisyphusapp.us.ci/#website"
             },
@@ -323,10 +323,24 @@
       name="claude:search"
       content="Minuteur Pomodoro en ligne gratuit et utilisable directement dans la page : sessions de 25 minutes, pauses de 5 minutes, pause longue après quatre sessions, tâche, réglages, sons et statistiques locales. Sans compte ni publicité. Présente aussi Sisyphus, application de bureau open source pour Windows et Linux."
     />
-    <!-- Polices auto-hébergées (conformité RGPD) : précharge la police du titre. -->
+    <!-- Polices auto-hébergées (conformité RGPD) : précharge les polices du premier écran. -->
     <link
       rel="preload"
       href="../fonts/figtree-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="../fonts/ibm-plex-mono-latin-500-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="../fonts/ibm-plex-mono-latin-600-normal.woff2"
       as="font"
       type="font/woff2"
       crossorigin
@@ -427,7 +441,7 @@
             href="../en/pomodoro-timer/"
             hreflang="en"
             lang="en"
-            aria-label="Passer à la version anglaise"
+            aria-label="EN — Passer à la version anglaise"
             title="Version anglaise"
             >EN</a
           >
@@ -599,6 +613,7 @@
 
             <div
               class="tm-stats"
+              role="group"
               aria-label="Statistiques du minuteur, enregistrées localement"
             >
               <div>
@@ -711,6 +726,11 @@
               <p class="toc-title" id="toc-title">Sommaire</p>
               <ol>
                 <li><a href="#utilisation">Utiliser le minuteur</a></li>
+                <li>
+                  <a href="#pour-qui"
+                    >À qui s'adresse le minuteur en ligne ?</a
+                  >
+                </li>
                 <li>
                   <a href="#pourquoi">Pourquoi un minuteur en ligne ?</a>
                 </li>
@@ -893,13 +913,13 @@
                   comptent pas les sessions interrompues ou passées. Si vous
                   effacez les données du site, les compteurs repartent de zéro.
                 </p>
-                <aside class="callout">
+                <div class="callout">
                   <strong>Bon à savoir&nbsp;:</strong> le titre de l'onglet
                   affiche le temps restant pendant une session, et le décompte
                   reste juste si vous changez d'onglet&nbsp;: il se cale sur
                   l'heure de fin prévue, pas sur le nombre de rafraîchissements
                   de la page.
-                </aside>
+                </div>
               </section>
 
               <section id="conseils">

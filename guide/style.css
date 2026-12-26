@@ -193,6 +193,9 @@
 .prose li {
   color: var(--soft);
 }
+.prose li {
+  min-width: 0;
+}
 .prose strong {
   color: var(--ink);
   font-weight: 700;

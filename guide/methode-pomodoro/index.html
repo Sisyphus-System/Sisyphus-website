@@ -147,7 +147,7 @@
             "description": "Méthode Pomodoro expliquée simplement : cycles de 25 minutes, pauses de 5 minutes, pause longue après 4 sessions, conseils pratiques et FAQ.",
             "inLanguage": "fr-FR",
             "datePublished": "2026-12-24",
-            "dateModified": "2026-12-24",
+            "dateModified": "2026-12-26",
             "isPartOf": { "@id": "https://www.sisyphusapp.us.ci/#website" },
             "breadcrumb": {
               "@id": "https://www.sisyphusapp.us.ci/guide/methode-pomodoro/#breadcrumb"
@@ -193,7 +193,7 @@
             "description": "Méthode Pomodoro expliquée simplement : cycles de 25 minutes, pauses de 5 minutes, pause longue après 4 sessions, conseils pratiques et FAQ.",
             "inLanguage": "fr-FR",
             "datePublished": "2026-12-24",
-            "dateModified": "2026-12-24",
+            "dateModified": "2026-12-26",
             "author": { "@id": "https://www.sisyphusapp.us.ci/#organization" },
             "publisher": { "@id": "https://www.sisyphusapp.us.ci/#organization" },
             "mainEntityOfPage": {
@@ -312,10 +312,24 @@
       name="claude:search"
       content="Guide en français sur la méthode Pomodoro : principe, cycle de 25/5, pause longue après 4 sessions, conseils pratiques, exemples et FAQ. Présente Sisyphus, minuteur Pomodoro et chronomètre open source pour Windows et Linux."
     />
-    <!-- Polices auto-hébergées (conformité RGPD) : précharge la police du titre. -->
+    <!-- Polices auto-hébergées (conformité RGPD) : précharge les polices du premier écran. -->
     <link
       rel="preload"
       href="../../fonts/figtree-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="../../fonts/ibm-plex-mono-latin-500-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="../../fonts/ibm-plex-mono-latin-600-normal.woff2"
       as="font"
       type="font/woff2"
       crossorigin
@@ -415,7 +429,7 @@
             href="../../en/guide/pomodoro-technique/"
             hreflang="en"
             lang="en"
-            aria-label="Passer à la version anglaise"
+            aria-label="EN — Passer à la version anglaise"
             title="Version anglaise"
             >EN</a
           >
@@ -497,7 +511,7 @@
           <p class="guide-meta">
             <span
               >Mis à jour le
-              <time datetime="2026-12-24">24 décembre 2026</time></span
+              <time datetime="2026-12-26">26 décembre 2026</time></span
             >
             <span class="sep" aria-hidden="true">·</span>
             <span>Lecture 6 min</span>
@@ -667,11 +681,11 @@
               relancez simplement une session quand vous êtes de nouveau
               disponible.
             </p>
-            <aside class="callout">
+            <div class="callout">
               <strong>À retenir&nbsp;:</strong> le pouvoir de la méthode vient
               moins du chiffre 25 que de la régularité de l'alternance
               travail / pause.
-            </aside>
+            </div>
           </section>
 
           <section id="exemples">

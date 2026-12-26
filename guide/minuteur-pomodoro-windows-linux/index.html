@@ -171,7 +171,7 @@
             "description": "Téléchargez Sisyphus, minuteur Pomodoro et chronomètre gratuit et open source pour Windows et Linux. Guide d'installation, canaux et premiers pas.",
             "inLanguage": "fr-FR",
             "datePublished": "2026-12-24",
-            "dateModified": "2026-12-24",
+            "dateModified": "2026-12-26",
             "isPartOf": { "@id": "https://www.sisyphusapp.us.ci/#website" },
             "about": { "@id": "https://www.sisyphusapp.us.ci/#application" },
             "breadcrumb": {
@@ -218,7 +218,7 @@
             "description": "Téléchargez Sisyphus, minuteur Pomodoro et chronomètre gratuit et open source pour Windows et Linux. Guide d'installation, canaux et premiers pas.",
             "inLanguage": "fr-FR",
             "datePublished": "2026-12-24",
-            "dateModified": "2026-12-24",
+            "dateModified": "2026-12-26",
             "author": { "@id": "https://www.sisyphusapp.us.ci/#organization" },
             "publisher": { "@id": "https://www.sisyphusapp.us.ci/#organization" },
             "mainEntityOfPage": {
@@ -261,7 +261,7 @@
                 "name": "Sur quels systèmes Sisyphus fonctionne-t-il ?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Sisyphus est disponible pour Windows (amd64) et Linux (AppImage amd64). Il n'existe pas de version mobile ou web à ce jour."
+                  "text": "Sisyphus est disponible pour Windows (amd64) et Linux (AppImage amd64). Il n'existe pas d'application mobile. Un minuteur Pomodoro en ligne gratuit fonctionne aussi dans le navigateur, sur ordinateur comme sur mobile."
                 }
               },
               {
@@ -298,10 +298,24 @@
       name="claude:search"
       content="Guide d'installation en français de Sisyphus : minuteur Pomodoro et chronomètre gratuit et open source (GPL-3.0) pour Windows amd64 et Linux AppImage amd64. Explique les canaux Stable, Beta et Nightly, sans compte ni publicité."
     />
-    <!-- Polices auto-hébergées (conformité RGPD) : précharge la police du titre. -->
+    <!-- Polices auto-hébergées (conformité RGPD) : précharge les polices du premier écran. -->
     <link
       rel="preload"
       href="../../fonts/figtree-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="../../fonts/ibm-plex-mono-latin-500-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="../../fonts/ibm-plex-mono-latin-600-normal.woff2"
       as="font"
       type="font/woff2"
       crossorigin
@@ -401,7 +415,7 @@
             href="../../en/guide/pomodoro-timer-windows-linux/"
             hreflang="en"
             lang="en"
-            aria-label="Passer à la version anglaise"
+            aria-label="EN — Passer à la version anglaise"
             title="Version anglaise"
             >EN</a
           >
@@ -483,7 +497,7 @@
           <p class="guide-meta">
             <span
               >Mis à jour le
-              <time datetime="2026-12-24">24 décembre 2026</time></span
+              <time datetime="2026-12-26">26 décembre 2026</time></span
             >
             <span class="sep" aria-hidden="true">·</span>
             <span>Lecture 5 min</span>
@@ -611,12 +625,12 @@
                 prêt.
               </li>
             </ol>
-            <aside class="callout">
+            <div class="callout">
               <strong>Astuce&nbsp;:</strong> la page
               <a href="../../#releases">Releases de ce site</a> lit
               automatiquement les versions publiées sur GitHub et associe le
               bon fichier à chaque bouton de téléchargement.
-            </aside>
+            </div>
           </section>
 
           <section id="linux">
@@ -768,8 +782,10 @@
                 </summary>
                 <p>
                   Sisyphus est disponible pour Windows (amd64) et Linux
-                  (AppImage amd64). Il n'existe pas de version mobile ou web à
-                  ce jour.
+                  (AppImage amd64). Il n'existe pas d'application mobile. Un
+                  <a href="../../minuteur-pomodoro-en-ligne/">minuteur Pomodoro en ligne gratuit</a>
+                  fonctionne aussi dans le navigateur, sur ordinateur comme sur
+                  mobile.
                 </p>
               </details>
               <details class="faq-item">
